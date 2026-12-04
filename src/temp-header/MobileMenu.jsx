@@ -219,7 +219,7 @@ export const MobileMenu = ({ isOpen, onClose }) => {
             onClick={onClose}
             className="flex items-center justify-center w-full py-4 font-bold text-white transition shadow-lg rounded-2xl bg-brandPrimary hover:bg-brandNavy active:scale-95"
           >
-            Get Started
+            Get In Touch
           </Link>
         </div>
       </div>
