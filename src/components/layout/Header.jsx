@@ -346,7 +346,7 @@ export default function Header() {
                 }}
               >
                 <Phone size={16} />
-                <span>Get Started</span>
+                <span>Get In Touch</span>
                 <ArrowRight size={16} />
               </a>
 
@@ -466,7 +466,7 @@ export default function Header() {
                   }}
                 >
                   <Phone size={18} />
-                  <span>Get Started</span>
+                  <span>Get In Touch</span>
                   <ArrowRight size={16} />
                 </a>
               </div>

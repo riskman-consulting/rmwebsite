@@ -214,11 +214,11 @@ export const Navbar = ({
                 narrower desktop widths, which wrapped the label onto two lines. */}
             <Link
               to="/contact"
-              aria-label="Get Started"
+              aria-label="Get In Touch"
               className="hidden lg:flex shrink-0 whitespace-nowrap items-center justify-center gap-2 h-[42px] w-[42px] xl:w-auto xl:px-5 text-[14px] font-semibold text-white rounded-full bg-brandDark dark:bg-brandGold hover:bg-brandNavy shadow-md transition"
             >
               <Phone size={12} className="shrink-0" />
-              <span className="hidden xl:inline text-[12px] leading-none">Get Started</span>
+              <span className="hidden xl:inline text-[12px] leading-none">Get In Touch</span>
               <ArrowRight size={12} className="hidden xl:block shrink-0" />
             </Link>
 
