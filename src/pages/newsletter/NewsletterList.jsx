@@ -7,6 +7,7 @@ import {
   FaEnvelopeOpenText,
   FaRegNewspaper,
 } from "react-icons/fa";
+import { Link } from "react-router-dom";
 import { useNewsletterStore } from "../../store/newsLetter";
 
 /* =======================
@@ -186,22 +187,16 @@ export default function NewsletterList() {
                 const issueDate =
                   item.newsDate || item.createdAt || item._createdAt;
                 const dateLabel = formatDate(issueDate);
-                const Wrapper = item.linkdinUrl ? "a" : "div";
-                const wrapperProps = item.linkdinUrl
-                  ? {
-                      href: item.linkdinUrl,
-                      target: "_blank",
-                      rel: "noopener noreferrer",
-                    }
-                  : {};
-
                 return (
                   <motion.article
                     key={item._id}
                     variants={scaleIn}
                     className="group relative h-full flex flex-col bg-surfaceLight dark:bg-surfaceDark rounded-2xl border border-borderLight dark:border-borderDark overflow-hidden transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_40px_80px_-20px_rgba(0,0,0,0.18)] dark:hover:shadow-[0_40px_80px_-20px_rgba(0,0,0,0.5)]"
                   >
-                    <Wrapper {...wrapperProps} className="flex flex-col h-full">
+                    <Link
+                      to={`/newsletter/${item._id}`}
+                      className="flex flex-col h-full"
+                    >
                       {/* Image */}
                       <div className="relative overflow-hidden aspect-video bg-brandDark/10">
                         {item.image ? (
@@ -247,7 +242,7 @@ export default function NewsletterList() {
                           </span>
                         </div>
                       </div>
-                    </Wrapper>
+                    </Link>
                   </motion.article>
                 );
               })}

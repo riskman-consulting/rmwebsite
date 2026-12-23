@@ -20,6 +20,7 @@ const PrivacyPolicy = lazyPage(() => import('./pages/resources/Privacy'))
 const Terms = lazyPage(() => import('./pages/resources/Terms'))
 const BlogSingle = lazyPage(() => import('./pages/blogs/BlogSingle'))
 const NewsletterList = lazyPage(() => import('./pages/newsletter/NewsletterList'))
+const NewsletterDetail = lazyPage(() => import('./pages/newsletter/NewsletterDetail'))
 import './index.css'
 const ConcurrentAuditPage = lazyPage(() => import('./pages/concurrent-audit'))
 const PoliciesPage = lazyPage(() => import('./pages/policies'))
@@ -299,6 +300,7 @@ const ROUTES = (
           <Route path="/blogs" element={<BlogList />} />
           <Route path="/blog/:slug" element={<BlogSingle />} />
           <Route path="/newsletter" element={<NewsletterList />} />
+          <Route path="/newsletter/:id" element={<NewsletterDetail />} />
           <Route path="/privacy-policy" element={<PrivacyPolicy />} />
           <Route path="/terms" element={<Terms />} />
           <Route path="/solutions" element={<TechSolutions />} />
