@@ -156,8 +156,7 @@ const STATIC_ROUTES = [
   { route: "/services/cpa-us-assurance/compliance-audits", file: "pages/cpa/compliance-audits/index.jsx" },
   { route: "/services/cpa-us-assurance/quality-assurance", file: "pages/cpa/quality-assurance/index.jsx" },
 
-  // Services — FAAS (the group pages are data-driven, see loadPageData)
-  { route: "/services/faas", file: "pages/faas/FAASPage.jsx" },
+  // Services — FAAS: all of its pages are data-driven, see loadPageData
 
   // Services — Standalone
   { route: "/services/bcp-dr", file: "pages/bcp-dr/BCPPage.jsx" },
@@ -529,8 +528,9 @@ async function loadPageData() {
     stdin: {
       contents: `
         export { PRODUCTS } from "./src/pages/products/productsData.js";
-        export { productSeo, moduleSeo } from "./src/pages/products/productsSeo.js";
-        export { FAAS_GROUPS } from "./src/pages/faas/faasData.js";
+        export { productSeo, moduleSeo, faqPage } from "./src/pages/products/productsSeo.js";
+        export { FAAS_GROUPS, FAAS_BASE_PATH } from "./src/pages/faas/faasData.js";
+        export { FAAS_OVERVIEW, FAAS_CONTENT } from "./src/pages/faas/faasContent.js";
       `,
       resolveDir: ROOT,
       loader: "js",
@@ -556,7 +556,9 @@ const jsonLdScripts = (schemas = []) =>
     .join("\n    ");
 
 /** Route, meta and JSON-LD for every data-driven page. */
-function buildDataRoutes({ PRODUCTS, productSeo, moduleSeo, FAAS_GROUPS }, names) {
+function buildDataRoutes(data, names) {
+  const { PRODUCTS, productSeo, moduleSeo, faqPage } = data;
+  const { FAAS_GROUPS, FAAS_BASE_PATH, FAAS_OVERVIEW, FAAS_CONTENT } = data;
   const routes = [];
 
   for (const product of PRODUCTS) {
@@ -568,16 +570,24 @@ function buildDataRoutes({ PRODUCTS, productSeo, moduleSeo, FAAS_GROUPS }, names
   // /products renders the first product's page and canonicalises to it
   routes.push({ route: "/products", ...productSeo(PRODUCTS[0]) });
 
-  for (const group of FAAS_GROUPS) {
-    const title = `${group.title} | FAAS | RiskMan Consulting`;
-    const description = trimTo(`${group.summary} ${group.intro}`, 160);
-    const canonical = `${SITE_URL}${group.path}`;
+  const faasPages = [
+    { route: FAAS_BASE_PATH, content: FAAS_OVERVIEW },
+    ...FAAS_GROUPS.map((group) => ({ route: group.path, content: FAAS_CONTENT[group.slug] })),
+  ];
+  // Named first, so the group pages can list the overview in their breadcrumb
+  names.set(FAAS_BASE_PATH, crumbName(FAAS_BASE_PATH, FAAS_OVERVIEW.seoTitle));
+  for (const { route, content } of faasPages) {
+    const { seoTitle: title, seoDescription: description } = content;
+    const canonical = `${SITE_URL}${route}`;
     routes.push({
-      route: group.path,
+      route,
       title,
       description,
       canonical,
-      jsonLd: buildStaticJsonLd({ route: group.path, title, description, canonical, names }),
+      jsonLd: [
+        ...buildStaticJsonLd({ route, title, description, canonical, names }),
+        ...faqPage(content.faqs),
+      ],
     });
   }
 

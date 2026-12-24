@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { ArrowRight, ChevronRight, Phone } from "lucide-react";
 import { FAAS_BASE_PATH } from "../faasData";
+import { HERO_TONE } from "../../../utils/sectionTones";
 
 /**
  * Group page hero.
@@ -12,11 +13,11 @@ import { FAAS_BASE_PATH } from "../faasData";
  * its place, so an image-less page still reads as designed rather than as a
  * page missing its picture.
  */
-const GroupHero = ({ group }) => {
+const GroupHero = ({ group, content }) => {
   const hasImage = Boolean(group.image);
 
   return (
-    <section className="relative overflow-hidden border-b bg-surfaceLight dark:bg-surfaceDark border-borderLight dark:border-borderDark">
+    <section className={`relative overflow-hidden ${HERO_TONE}`}>
       <div
         aria-hidden="true"
         className="absolute inset-0 pointer-events-none bg-[radial-gradient(55%_75%_at_90%_0%,rgba(0,64,128,0.06),transparent_60%)] dark:bg-[radial-gradient(55%_75%_at_90%_0%,rgba(255,184,0,0.07),transparent_60%)]"
@@ -68,17 +69,8 @@ const GroupHero = ({ group }) => {
               transition={{ duration: 0.5, delay: 0.05 }}
               className="text-[1.75rem] md:text-4xl lg:text-5xl font-bold leading-[1.1] font-heading text-brandDark dark:text-white"
             >
-              {group.title}
+              {content.headline}
             </motion.h1>
-
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.12 }}
-              className="mt-4 text-base font-semibold leading-snug font-heading text-brandPrimary dark:text-brandGold"
-            >
-              {group.summary}
-            </motion.p>
 
             <motion.p
               initial={{ opacity: 0, y: 20 }}
@@ -86,7 +78,7 @@ const GroupHero = ({ group }) => {
               transition={{ duration: 0.5, delay: 0.18 }}
               className="mt-5 text-[15px] leading-relaxed text-brandNavy/70 dark:text-white/60"
             >
-              {group.intro}
+              {content.intro}
             </motion.p>
 
             <motion.div
@@ -100,7 +92,7 @@ const GroupHero = ({ group }) => {
                 className="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-black tracking-wide uppercase transition-all duration-200 rounded-full bg-brandPrimary dark:bg-brandGold text-white dark:text-brandDark hover:opacity-90"
               >
                 <Phone className="w-4 h-4" />
-                Talk to our team
+                {content.button}
               </Link>
               <a
                 href="#coverage"

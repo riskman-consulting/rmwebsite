@@ -1,10 +1,28 @@
 import React from "react";
 import { toTitleCase } from "../../../utils/titleCase";
+import { TONES } from "../../../utils/sectionTones";
+
+/** Background of each section, by id. Neighbouring sections never match. */
+const SECTION_TONES = {
+  modules: "blue",
+  capabilities: "white",
+  screens: "blue",
+  why: "gold",
+  choosing: "white",
+  "what-to-expect": "blue",
+  "how-it-works": "white",
+  "getting-started": "navy",
+  outputs: "gold",
+  who: "blue",
+  "why-riskman": "gold",
+  faqs: "white",
+  "also-known-as": "blue",
+};
 
 /**
  * Section shell for the module pages. Heading and lead on the left, content on
  * the right, sections separated by a rule. Reads like product documentation:
- * no eyebrow labels, no entrance animation, one background throughout.
+ * no eyebrow labels, no entrance animation.
  *
  * `wide` drops the side column, for content that needs the full width
  * (screenshots).
@@ -12,7 +30,7 @@ import { toTitleCase } from "../../../utils/titleCase";
 const DocSection = ({ id, title, lead, wide = false, children }) => (
   <section
     id={id}
-    className="scroll-mt-[195px] border-t border-borderLight dark:border-borderDark"
+    className={`scroll-mt-[195px] ${TONES[SECTION_TONES[id] || "page"]}`}
   >
     <div className="container py-12 md:py-16">
       {wide ? (

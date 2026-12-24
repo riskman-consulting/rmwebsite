@@ -1,44 +1,21 @@
 import {
-  ClipboardCheck,
-  ShieldCheck,
-  FileText,
-  ListChecks,
-  Layers,
-  AlertTriangle,
-  Target,
-  Gauge,
+  Award,
   BarChart3,
-  CalendarClock,
-  Workflow,
-  ClipboardList,
-  FolderOpen,
-  Search,
   Bell,
-  Building2,
-  LineChart,
-  Repeat,
-  History,
-  UserCheck,
-  Database,
   BookOpen,
-  Filter,
-  TrendingUp,
-  Network,
-  ShieldAlert,
-  FileSpreadsheet,
-  FileCheck,
-  FileSearch,
-  Lock,
-  Link2,
-  Flag,
-  Clock,
+  BrainCircuit,
+  CalendarClock,
+  ClipboardCheck,
+  Database,
+  FileText,
+  Gauge,
+  Landmark,
+  Layers,
+  ListChecks,
+  Repeat,
+  ShieldCheck,
   Stamp,
-  SlidersHorizontal,
-  Globe,
-  MessagesSquare,
-  Send,
-  CalendarCheck,
-  BadgeCheck,
+  Target,
 } from "lucide-react";
 
 // Product screenshots. Only the modules with artwork carry a `screens` array —
@@ -65,11 +42,12 @@ export const PRODUCTS_BASE_PATH = "/products";
  * every module page, so adding a module only has to happen here (plus a thin
  * route file and a <Route> in App.jsx).
  *
- * Each module carries its own documentation set: the problem it addresses,
- * capabilities, the lifecycle it runs, the artefacts it produces, the
- * governance references it is built around, the roles that use it and FAQs.
- * `components/ModulePage.jsx` renders all of it, so the module pages stay
- * in step and a copy change only happens here.
+ * Each module carries its own documentation set: its screens, the lifecycle it
+ * runs, the artefacts it produces, the governance references it is built around
+ * and the roles that use it. The marketing copy (headline, capabilities, buying
+ * guidance, rollout steps, FAQs, search snippet) is in `productsContent.js`.
+ * ERM has no entry there, so its copy is still held here in full.
+ * `components/ModulePage.jsx` renders both.
  *
  * NOTE FOR REVIEW: the statutory and framework references below (Companies Act
  * 2013, SEBI LODR, COSO, ISO, ICAI guidance) describe the governance context
@@ -83,13 +61,6 @@ export const PRODUCTS = [
     path: `${PRODUCTS_BASE_PATH}/riskman-grc`,
     name: "RiskMan GRC",
     shortName: "RiskMan GRC",
-    seoTitle: "RiskMan GRC: GRC Software for Risk, Audit & Compliance",
-    // Search snippet. Written for the query, not cut from `summary`.
-    seoDescription:
-      "GRC software that connects enterprise risk management, internal audit, control testing, SOX compliance, policy management, audit remediation and IIA Standards conformance on one platform.",
-    // Second line of the h1 — names the category for people who search for it
-    // generically rather than by product name.
-    headingSuffix: "Governance, Risk and Compliance (GRC) Software",
     // Other names buyers search for. Shown on the page ("Also known as"),
     // so list only names that describe what the software really does.
     alsoKnownAs: {
@@ -105,33 +76,6 @@ export const PRODUCTS = [
         "Audit, risk and compliance software",
       ],
     },
-    tagline: "One connected system for governance, risk and compliance, with AI-enabled workflows",
-    summary:
-      "Connect policies, procedures, risks and controls on a single platform across every entity and business process. Evidence is captured as the work is done, with a complete trail of activity, while AI-enabled workflows generate test plans, surface insights and feed dashboards configured for your organisation.",
-    // Overview-page FAQs. Each answer restates what the modules below do —
-    // keep them in step when a module changes.
-    faqs: [
-      {
-        q: "What is GRC software?",
-        a: "GRC (governance, risk and compliance) software brings the records behind governance, risk management and compliance into one system: policies and procedures, the risk register, internal controls and their testing, internal audits, and the actions that follow from them. RiskMan GRC holds these in seven connected modules that share your entities, processes, users and approval configuration.",
-      },
-      {
-        q: "What does governance, risk and compliance mean?",
-        a: "Governance is how an organisation sets direction and holds people accountable, including through its policies and approvals. Risk management identifies, assesses and treats the risks to its objectives. Compliance shows that laws, regulations and internal policies are being followed. All three depend on the same underlying records, which is why many organisations manage them on one GRC platform.",
-      },
-      {
-        q: "Which modules are included in RiskMan GRC?",
-        a: "Seven: Enterprise Risk Management (risk register, risk scoring and mitigation tracking), Risk Based Internal Audit (audit universe, risk-based annual plan and audit execution), Control Testing (internal control testing against the Risk and Control Matrix), Action Taken Report (audit findings and remediation tracking), Policy and SOP (policy lifecycle, approvals and acknowledgements), Global SOX (SOX compliance across multiple entities) and GIAS by IIA Global (internal assessment of conformance with the IIA Global Internal Audit Standards).",
-      },
-      {
-        q: "What are the benefits of an integrated GRC platform?",
-        a: "Plans, risks, controls and actions sit in one place, so every stakeholder works from the same version. Every review and sign-off is recorded with the approver and the date, evidence is attached to the control or action it supports, and dashboards are drawn from the live record. Because the modules are connected, observations from an internal audit report or a control testing report become tracked actions automatically instead of being re-keyed.",
-      },
-      {
-        q: "Who uses RiskMan GRC?",
-        a: "Chief Audit Executives, internal audit and quality assurance teams, CFOs and SOX or IFC teams, Chief Risk Officers and risk owners, Company Secretaries and compliance teams, and the process and control owners who respond to requests, upload evidence and close actions.",
-      },
-    ],
     modules: [
       /* ---------------------------------------------------------------- */
       /* 1. Enterprise Risk Management                                     */
@@ -445,9 +389,6 @@ export const PRODUCTS = [
         name: "Risk Based Internal Audit",
         navLabel: "Risk Based Internal Audit",
         shortName: "RBIA",
-        seoTitle: "Risk-Based Internal Audit (RBIA) Software",
-        seoDescription:
-          "Internal audit management software for risk-based audit planning: score the audit universe, get CAE approval for the plan and run audits to the final report.",
         heading: "Risk-Based Internal Audit (RBIA) Software",
         // Other names buyers search for. Shown on the page ("Also known as"),
         // so list only names that describe what the software really does.
@@ -476,114 +417,11 @@ export const PRODUCTS = [
         summary:
           "Score the audit universe on risk, obtain CAE approval for the annual plan, and execute each audit from request to final report.",
         tagline: "A risk-based audit plan, approved by the CAE and carried through to the final report",
-        description:
-          "Build the audit universe, score each area against weighted risk factors, and convert the results into an annual plan for CAE approval. The approved plan automatically becomes an audit project, and each process within it moves through requests, testing, management response and the final report.",
-        overview:
-          "An internal audit plan must demonstrate why each area has been included. In RiskMan GRC, your team defines auditable areas by category, process and sub-process, scores them against risk factors weighted by your organisation, and can optionally take account of the assurance already provided by other functions. The score determines each area's risk band and audit frequency. The Audit Manager submits the plan to the Chief Audit Executive (CAE). Once approved, the plan is locked and an audit project is created, with every area set up as a process. The team then issues document requests, performs testing, completes reviews and reports, process by process.",
         atAGlance: [
           { label: "Built for", value: "Heads of Internal Audit and internal audit teams" },
           { label: "Replaces", value: "Planning workbooks and shared-drive files" },
           { label: "Cycle", value: "Annual plan, executed process by process" },
           { label: "Ends with", value: "A CAE-approved final report for each area" },
-        ],
-        challenges: [
-          {
-            title: "Plans carried forward by default",
-            text: "Areas are included because they were audited previously, not because their risk warrants it. There is no documented basis for including one area and excluding another.",
-          },
-          {
-            title: "Spreadsheet-based risk scoring",
-            text: "Weights and scores change between file versions, and the rationale behind the ranking is lost when the person who built the workbook leaves.",
-          },
-          {
-            title: "Informal plan approval",
-            text: "The plan is agreed in a meeting or by email, leaving no reliable record of what was approved and when.",
-          },
-          {
-            title: "Disconnect between plan and execution",
-            text: "Once fieldwork begins, requests, workpapers and responses are scattered across folders, and the link to the approved plan is lost.",
-          },
-        ],
-        outcomes: [
-          "Every area scored against the same weighted risk factors",
-          "Audit frequency determined by risk band rather than precedent",
-          "A CAE-approved plan, with the approver and date on record",
-          "Scores and ranking locked once the plan is approved",
-          "An audit project created directly from the plan, with no duplicate setup",
-          "Each area reported only after testing and responses are approved",
-        ],
-        capabilities: [
-          {
-            icon: Layers,
-            title: "Audit universe",
-            text: "Define auditable areas for each entity by category, process and sub-process. Start from the built-in library of ten categories, import from Excel, or populate the universe by uploading an RCM.",
-            points: [
-              "Business process, compliance, third party, IT, cyber, projects and more",
-              "Inherent risk, control adequacy and control type recorded for each area",
-            ],
-          },
-          {
-            icon: Gauge,
-            title: "Risk factor scoring",
-            text: "Weight the risk factors to total 100% and score each area against them. Audit history, including the last audit date, previous rating and management concern, adjusts the result and assigns each area a band and a rank.",
-            points: [
-              "Bands: Critical, High, Medium, Low",
-              "Weights configured for each entity",
-            ],
-          },
-          {
-            icon: ShieldCheck,
-            title: "Assurance mapping (optional)",
-            text: "Rate the coverage already provided by the first line, the second line and external providers. The ranking then shows where internal audit attention is still required.",
-          },
-          {
-            icon: CalendarClock,
-            title: "Frequency and annual plan",
-            text: "Each band determines audit frequency, from every six months for Critical to every three years for Low. Areas due this year are added to the plan with an assigned quarter and hours.",
-            points: [
-              "Align the plan with your team's capacity",
-              "Defer an area with a documented reason, or bring one forward",
-            ],
-          },
-          {
-            icon: Stamp,
-            title: "CAE approval",
-            text: "The Audit Manager submits the plan, and the CAE either approves it or returns it with a reason. Approval locks the scores, ranking and schedule.",
-          },
-          {
-            icon: UserCheck,
-            title: "Auditor assignment",
-            text: "After approval, each area is assigned a lead auditor and a start date, and the auditor is notified. Reminders are sent for unassigned areas and when a start date arrives.",
-          },
-          {
-            icon: ClipboardList,
-            title: "Audit programme and requests",
-            text: "For each process, the auditor prepares the audit programme, either by uploading it or by generating test steps, and assigns a client contact to each line. The Audit Manager approves the programme before the information request is sent to the auditee.",
-          },
-          {
-            icon: ClipboardCheck,
-            title: "Testing and review",
-            text: "Auditors test design and operating effectiveness, document the workpaper and record the root cause. The Audit Manager reviews each line and the CAE approves the testing. Either reviewer can return it for rework.",
-          },
-          {
-            icon: ShieldAlert,
-            title: "Management response and reporting",
-            text: "For each observation, the control owner records the management response, target date and responsible person. The process owner, auditor, Audit Manager and CAE approve it in sequence, after which the final report for the area is issued.",
-            points: [
-              "An auditee satisfaction survey opens with the report",
-              "Failed items move to the Action Taken Report module",
-            ],
-          },
-          {
-            icon: FolderOpen,
-            title: "Preliminary requests and audit drive",
-            text: "Request early documents from the business before the audit programme is finalised, track outstanding items for each contact, and store every audit file in the project's dedicated drive.",
-          },
-          {
-            icon: BarChart3,
-            title: "Dashboard",
-            text: "View the number of plans and areas, the universe by risk band, scheduled versus due areas, audits per quarter, the status of each audit and findings by severity.",
-          },
         ],
         screens: [
           {
@@ -841,40 +679,6 @@ export const PRODUCTS = [
             text: "Approve the management response for their process before it is passed to the audit team.",
           },
         ],
-        faqs: [
-          {
-            q: "How is the risk of an area scored?",
-            a: "Your team weights a set of risk factors to total 100% and scores each area against them. Audit history, including when the area was last audited, its previous rating and any management concern, adjusts the result. The score places the area in a band (Critical, High, Medium or Low) and assigns it a rank.",
-          },
-          {
-            q: "Is assurance mapping mandatory?",
-            a: "No. It is selected during plan setup. If it is used, the coverage provided by the first line, the second line and external providers is scored and reflected in the ranking.",
-          },
-          {
-            q: "What happens after the CAE approves the plan?",
-            a: "The scores, ranking and schedule are locked, and an audit project is created for the plan with each area as a process. The Audit Manager then assigns a lead auditor and a start date to each area.",
-          },
-          {
-            q: "Does this follow the same steps as control testing?",
-            a: "Largely, yes. After planning, each process moves through an audit programme, information requests, testing, management response and a final report. Internal audit adds an Audit Manager approval before the request is issued and a process owner approval of the management response.",
-          },
-          {
-            q: "What is risk-based internal audit?",
-            a: "Risk-based internal audit (RBIA) is an approach in which the internal audit plan is driven by risk. Auditable areas are assessed against defined risk factors, and audit effort and frequency follow from that assessment rather than from last year's plan. RiskMan GRC records the scores, the weights and the CAE's approval, so the basis for including each area is documented.",
-          },
-          {
-            q: "How is RBIA different from a traditional internal audit plan?",
-            a: "A traditional, cyclical plan typically audits areas on a fixed rotation or because they were audited before. In RBIA, each area in the audit universe is scored against weighted risk factors, and that score sets its risk band and audit frequency, so higher-risk areas receive more audit attention.",
-          },
-          {
-            q: "Is this internal audit management software or only a planning tool?",
-            a: "Both. Audit planning covers the audit universe, risk scoring and the CAE-approved annual plan. Once approved, the plan becomes an audit project in which each process moves through document requests, testing, reviews, management responses and the final report. Observations then move to the Action Taken Report module for follow-up.",
-          },
-          {
-            q: "What happens to observations after the report is issued?",
-            a: "When the final report is released, the failed items and their management responses move to the Action Taken Report module, where they are tracked to closure.",
-          },
-        ],
       },
 
       /* ---------------------------------------------------------------- */
@@ -885,9 +689,6 @@ export const PRODUCTS = [
         name: "Control Testing",
         navLabel: "Control Testing",
         shortName: "Control Testing",
-        seoTitle: "Control Testing Software for RCM, IFC and ICFR",
-        seoDescription:
-          "Control testing software: load your Risk and Control Matrix (RCM), request evidence, test controls and route results and responses for approval.",
         heading: "Control Testing Software",
         // Other names buyers search for. Shown on the page ("Also known as"),
         // so list only names that describe what the software really does.
@@ -915,96 +716,11 @@ export const PRODUCTS = [
         summary:
           "Manage each testing project end to end, covering the RCM, information requests, testing, approvals, management responses and the final report.",
         tagline: "From RCM to final report, with every request, test and approval in a single project",
-        description:
-          "Create a testing project, load the RCM, approve and release the Information and Document Request (IDR), collect evidence and test each control. Results and management responses then move through their approvals, and the CAE's final approval releases the report.",
-        overview:
-          "Control testing is a defined engagement with a clear start and finish. A project is set up for the entity, period and processes in scope. The Staff Auditor loads the Risk and Control Matrix (RCM) and specifies what each control owner must provide, and the Audit Manager approves the request before it is issued. Control owners upload evidence, the team tests each control, and the Audit Manager and then the CAE approve the testing. For each failed control, the control owner prepares a management response, which the Staff Auditor, Audit Manager and CAE approve in turn. The CAE's final approval releases the report and refers failed controls for follow-up.",
         atAGlance: [
           { label: "Built for", value: "CFOs, financial controllers and IFC / SOX teams" },
           { label: "Replaces", value: "RCM workbooks and evidence exchanged over email" },
           { label: "Runs as", value: "One project per entity, period and set of processes" },
           { label: "Ends with", value: "A report released on the CAE's final approval" },
-        ],
-        challenges: [
-          {
-            title: "Unowned risk and control matrices",
-            text: "Control descriptions diverge from actual practice, and multiple versions of the matrix circulate at the same time.",
-          },
-          {
-            title: "Email-based requests and evidence",
-            text: "Documents are followed up over email, so there is no clear record of what was requested, what has been received and what remains pending.",
-          },
-          {
-            title: "Undocumented approvals",
-            text: "Testing is reviewed on calls and responses are agreed over email, so demonstrating who approved what requires considerable effort.",
-          },
-          {
-            title: "Manually rebuilt reports",
-            text: "Results and responses are re-entered into the report at the end, and the report and the working file gradually fall out of alignment.",
-          },
-        ],
-        outcomes: [
-          "A single project holding the RCM, requests, testing and report",
-          "Information requests approved by the Audit Manager before release",
-          "Evidence tracked against each request",
-          "Testing approved by the Audit Manager and the CAE",
-          "Management responses approved by the Staff Auditor, Audit Manager and CAE",
-          "A report released from approved results, with failed controls referred for follow-up",
-        ],
-        capabilities: [
-          {
-            icon: FolderOpen,
-            title: "Project setup",
-            text: "Each testing cycle is a project with its entity, financial year, processes and team, and a status bar shows which of its twelve stages it has reached.",
-          },
-          {
-            icon: Database,
-            title: "RCM upload",
-            text: "Load the Risk and Control Matrix from the template, with a preview and validation checks before confirmation, or start from the control library or AI-generated controls.",
-            points: [
-              "Key control, frequency, owner and assertion recorded for each control",
-              "Preventive, detective or corrective; manual or automated",
-            ],
-          },
-          {
-            icon: ClipboardList,
-            title: "Information requests (IDR)",
-            text: "Specify what is required for each control and who must provide it. The Audit Manager approves the request or returns it, and only then is it released to control owners by email.",
-            points: [
-              "Due dates and status for each request",
-              "Additional Data Requests (ADR) when further information is needed",
-            ],
-          },
-          {
-            icon: FolderOpen,
-            title: "Evidence collection",
-            text: "Control owners upload documents against each request item. Reminders are sent to the owner before and after the due date, with escalation to the process owner and head of department.",
-          },
-          {
-            icon: ClipboardCheck,
-            title: "Control testing",
-            text: "The Staff Auditor records the test steps, population and sample, design and operating effectiveness, and the conclusion for each control, with the gap documented where a control fails.",
-          },
-          {
-            icon: FileCheck,
-            title: "Testing approval",
-            text: "The Audit Manager reviews each workpaper and the CAE approves it. Either reviewer can return it with comments. Passed controls are finalised at this stage.",
-          },
-          {
-            icon: ShieldAlert,
-            title: "Management response",
-            text: "For each failed control, the control owner records the action plan, the person responsible and the target dates. The Staff Auditor, Audit Manager and CAE approve it in turn, and any of them can return it.",
-          },
-          {
-            icon: Stamp,
-            title: "Reporting and follow-up",
-            text: "The CAE's final approval releases the report, which is built only from approved controls and emailed to business heads. Failed controls and their responses move to the Action Taken Report module.",
-          },
-          {
-            icon: BarChart3,
-            title: "Analytics",
-            text: "Controls in scope, testing progress, pass rate and open findings, drawn from the project as it progresses.",
-          },
         ],
         screens: [
           {
@@ -1108,36 +824,6 @@ export const PRODUCTS = [
             text: "Upload the requested evidence and prepare the management response when a control fails.",
           },
         ],
-        faqs: [
-          {
-            q: "What is internal control testing software?",
-            a: "It is a system for planning and documenting the testing of internal controls: which controls are in scope, what evidence each control owner must provide, how each control was tested and concluded, and who approved the result. RiskMan GRC holds all of this in a single project, from the Risk and Control Matrix (RCM) to the final report.",
-          },
-          {
-            q: "Can it be used for IFC, ICFR and SOX control testing?",
-            a: "Yes. The module is designed around testing internal financial controls, with reference to the Companies Act 2013 IFC requirements, the ICAI Guidance Note on ICFR, COSO and SOX Section 404. Groups that test the same SOX controls across several entities would typically use the Global SOX module, which adds a shared control library and annual scope approval.",
-          },
-          {
-            q: "What is the IDR step?",
-            a: "The Information and Document Request (IDR) lists what each control owner must provide. The Staff Auditor prepares it, the Audit Manager approves it, and it is then released by email. Responses are tracked against each request item.",
-          },
-          {
-            q: "Can we upload our existing RCM?",
-            a: "Yes. Use the template, review the preview and confirm the upload. You can also start from the control library or generate controls with AI.",
-          },
-          {
-            q: "How many approval stages are there?",
-            a: "There are three approval chains by default. The Audit Manager approves the information request before release. The Audit Manager and then the CAE approve the testing. The Staff Auditor, Audit Manager and CAE approve the management response. Your administrator can modify these chains.",
-          },
-          {
-            q: "When is the report released?",
-            a: "The report is released on the CAE's final approval. It is built from approved controls only and emailed to business heads, and failed controls with their responses move to the Action Taken Report module.",
-          },
-          {
-            q: "How does this differ from internal audit?",
-            a: "The two are closely aligned. Internal audit begins earlier, with the audit universe, risk scoring and plan approval, and adds a process owner approval on the management response. After planning, the steps are largely the same.",
-          },
-        ],
       },
 
       /* ---------------------------------------------------------------- */
@@ -1148,9 +834,6 @@ export const PRODUCTS = [
         name: "Action Taken Report",
         navLabel: "Action Taken Report",
         shortName: "ATR",
-        seoTitle: "Action Taken Report (ATR) Software for Internal Audit",
-        seoDescription:
-          "Action taken report software for internal audit: track every audit finding to closure with owners, target dates, reminders, evidence and audit sign-off.",
         heading: "Action Taken Report (ATR) and Audit Remediation Software",
         // Other names buyers search for. Shown on the page ("Also known as"),
         // so list only names that describe what the software really does.
@@ -1178,8 +861,6 @@ export const PRODUCTS = [
         summary:
           "Track every audit observation through to closure, with a named owner, a target date and evidence reviewed by the audit team.",
         tagline: "Every audit observation tracked through to an approved closure",
-        description:
-          "Convert observations from internal audit and control testing reports into actions with named owners and target dates. Remind owners before and after each deadline, collect their evidence, and close each action only after the audit team has reviewed it.",
         videoSection: {
           title: "Streamline Audit Remediation",
           lead: "See how audit observations become tracked actions. Owners are assigned, reminders are sent automatically, and every closure is reviewed and approved in one place rather than over email.",
@@ -1188,83 +869,11 @@ export const PRODUCTS = [
             href: `${PRODUCTS_BASE_PATH}/riskman-grc`,
           },
         },
-        overview:
-          "Follow-up on audit findings is often managed through spreadsheets and email. In RiskMan GRC, actions are created automatically when an internal audit report is released or when a control testing report receives the CAE's final approval. Each action records the observation, the management action plan, a priority, an owner and a target date. Owners are reminded as the target date approaches and upload their evidence. The Staff Auditor, the Audit Manager and, where your organisation requires it, the CAE review that evidence before the action is closed.",
         atAGlance: [
           { label: "Built for", value: "Internal audit teams and action owners" },
           { label: "Replaces", value: "Follow-up trackers and status emails" },
           { label: "Actions from", value: "Internal audit, control testing or an Excel upload" },
           { label: "Ends with", value: "Every action closed after audit review" },
-        ],
-        challenges: [
-          {
-            title: "Manual transcription of findings",
-            text: "After a report is issued, each observation is re-entered into a spreadsheet by hand. Some are missed, and the wording departs from what was agreed with management.",
-          },
-          {
-            title: "Delayed follow-up",
-            text: "Owners are contacted again only when the next review approaches. By then the target date has passed, and the update is a commitment rather than evidence.",
-          },
-          {
-            title: "Closure without evidence",
-            text: "Actions are marked complete on the basis of an email reply. When the auditor requests proof, the evidence sits in an individual inbox, if it exists at all.",
-          },
-          {
-            title: "Unapproved date extensions",
-            text: "Target dates are changed without approval. The original commitment is lost, and overdue actions appear to be on schedule.",
-          },
-        ],
-        outcomes: [
-          "Actions created directly from released audit and testing reports",
-          "A named owner, target date and priority on every action",
-          "Automated reminders before and after the due date",
-          "Closure only after the audit team has reviewed the evidence",
-          "Date extensions approved, with the original date retained",
-          "Closure rate and overdue ageing on a single dashboard",
-        ],
-        capabilities: [
-          {
-            icon: Link2,
-            title: "Actions from audit reports",
-            text: "When an internal audit report is released, or the CAE gives final approval to a control testing report, the failed items and their management responses become actions automatically. Findings from other sources can be added using the ATR Excel template.",
-            points: [
-              "Observation, risk, recommendation and management action plan on each action",
-              "Priority (High, Medium, Low) carried over from the original rating",
-            ],
-          },
-          {
-            icon: UserCheck,
-            title: "Owners, dates and escalation contacts",
-            text: "Every action has a responsible person, a target date and an assigned Staff Auditor. For each owner, a process owner and head of department are also recorded, providing a clear escalation path.",
-            points: [
-              "Reassignment requires a reason and is logged",
-              "Actions are released to owners once the Audit Manager confirms them",
-            ],
-          },
-          {
-            icon: Bell,
-            title: "Automated reminders",
-            text: "Owners receive emails before and after the due date. The Audit Manager can enable a schedule that also copies the process owner and head of department on overdue actions, or send a reminder at any time.",
-          },
-          {
-            icon: FileCheck,
-            title: "Evidence submission and review",
-            text: "The owner uploads and submits evidence. The Staff Auditor reviews it and forwards or returns it. The Audit Manager closes the action, returns it, or refers it to the CAE for final sign-off. Every step is recorded.",
-            points: [
-              "Up to five review stages, configured by your administrator",
-              "Returned actions go back to the owner with remarks",
-            ],
-          },
-          {
-            icon: Clock,
-            title: "Approved date extensions",
-            text: "An owner who requires more time requests a revised date and states a reason. The process owner approves the request by default. The original date remains on record alongside the revised date.",
-          },
-          {
-            icon: BarChart3,
-            title: "Dashboards and exports",
-            text: "View the closure rate, overdue ageing in day bands, and actions by priority, status, owner, process and entity. Export the dashboard to PDF, Word or Excel, or download the remediation report for a project.",
-          },
         ],
         screens: [
           {
@@ -1367,36 +976,6 @@ export const PRODUCTS = [
             text: "Receive copies of overdue action reminders and approve date extensions.",
           },
         ],
-        faqs: [
-          {
-            q: "What is an Action Taken Report (ATR)?",
-            a: "An Action Taken Report records what management has done about each audit observation: the agreed action plan, the owner, the target date, the current status and the evidence of completion. It supports the Audit Committee's review of how internal audit findings are followed up. In RiskMan GRC, it is drawn from the tracked actions themselves, so it is current whenever it is opened.",
-          },
-          {
-            q: "How is the Action Taken Report used in internal audit?",
-            a: "After an internal audit report is released, each observation needs an agreed management action and evidence that it was completed. The ATR module creates those actions automatically from the released internal audit report, tracks them to closure, and gives the Head of Internal Audit an up-to-date action taken report for the Audit Committee, in line with the ICAI Standards on Internal Audit and the follow-up the Companies Act expects the Audit Committee to review.",
-          },
-          {
-            q: "Is this audit issue management and remediation tracking software?",
-            a: "Yes. Each audit observation becomes an action with a management action plan, a priority, an owner and a target date. Owners are reminded before and after the deadline and upload evidence of remediation, and the action is closed only after the audit team has reviewed that evidence, so every audit finding has a recorded follow-up and closure.",
-          },
-          {
-            q: "Where do the actions come from?",
-            a: "Most actions are created automatically. When an internal audit report is released, the failed items become actions grouped by process. When the CAE gives final approval to a control testing report, controls with gaps and their management responses also become actions. Findings from other reviews can be added using the ATR Excel template.",
-          },
-          {
-            q: "Can an owner close their own action?",
-            a: "No. The owner submits evidence, and the audit team closes the action after review. The Staff Auditor reviews it first, followed by the Audit Manager, and then the CAE if your review chain includes the CAE.",
-          },
-          {
-            q: "What happens when an action is overdue?",
-            a: "The owner continues to receive reminders after the due date. If the Audit Manager has enabled the overdue schedule, the process owner and head of department are also copied. Overdue actions appear in the overdue summary with the number of days past due.",
-          },
-          {
-            q: "Can a target date be changed?",
-            a: "Only through an extension request. The owner requests a revised date with a reason, the process owner approves it by default, and both the original and revised dates remain on record.",
-          },
-        ],
       },
 
       /* ---------------------------------------------------------------- */
@@ -1407,9 +986,6 @@ export const PRODUCTS = [
         name: "Policy and SOP",
         navLabel: "Policy and SOP",
         shortName: "Policy and SOP",
-        seoTitle: "Policy and SOP Management Software",
-        seoDescription:
-          "Policy management software for policies and SOPs: review and approval workflows, version control, scheduled publishing and employee acknowledgements.",
         heading: "Policy and SOP Management Software",
         // Other names buyers search for. Shown on the page ("Also known as"),
         // so list only names that describe what the software really does.
@@ -1436,89 +1012,11 @@ export const PRODUCTS = [
         summary:
           "A single library for policies and SOPs, with recorded review and approval, version control and employee-level acknowledgement tracking.",
         tagline: "The current version, the approval behind it and evidence that it has been read",
-        description:
-          "Upload or draft a policy, route it for review and publish it on approval. Every person within its scope is asked to read and acknowledge it, review dates are monitored and every version is retained on record.",
-        overview:
-          "An effective policy framework must answer three questions: which version is current, who approved it, and whether the people it applies to have read it. In RiskMan GRC, each document is assigned a reference number, an owner, reviewers, an audience and a review frequency. It is reviewed and approved through a recorded workflow and published on approval, either immediately or on a scheduled date. The intended audience is asked to acknowledge it, with reminders until they do so, and the owner is alerted when the review date arrives.",
         atAGlance: [
           { label: "Built for", value: "Compliance teams, Company Secretaries and process owners" },
           { label: "Replaces", value: "Shared drives and multiple 'final_v3' documents" },
           { label: "Cycle", value: "A defined review date for each document" },
           { label: "Ends with", value: "A published version, acknowledged by its audience" },
-        ],
-        challenges: [
-          {
-            title: "Uncertainty over the current version",
-            text: "Copies are scattered across drives and mailboxes, and the version employees follow is not always the one that was approved.",
-          },
-          {
-            title: "Approvals buried in email",
-            text: "When an auditor asks who approved a policy and when, the evidence must be retrieved from old email correspondence.",
-          },
-          {
-            title: "No evidence of acknowledgement",
-            text: "A policy is circulated to all employees, but there is no record of who opened it and accepted it.",
-          },
-          {
-            title: "Missed policy reviews",
-            text: "Without defined review dates, a policy written for superseded requirements remains in force until someone notices.",
-          },
-        ],
-        outcomes: [
-          "A single library with one published version of each document",
-          "Review and approval recorded, including who approved and when",
-          "Acknowledgement tracked by employee, with automated reminders",
-          "Review dates that alert the owner when they fall due",
-          "Every version retained, with a change summary",
-          "Policies linked to the processes, risks and controls they govern",
-        ],
-        capabilities: [
-          {
-            icon: BookOpen,
-            title: "Document library",
-            text: "Policies, SOPs, process maps, work instructions, forms, guidelines, manuals and frameworks are held in one place. Each document carries a reference number, an owner, a department, a data classification and tags.",
-            points: [
-              "Reference numbers generated automatically (for example, POL-2026-001)",
-              "Search by name and filter by type, status, owner or department",
-            ],
-          },
-          {
-            icon: FileText,
-            title: "Upload or AI-assisted drafting",
-            text: "Upload an existing document, create several entries and attach files later, or use Policy AI to draft a document based on your industry, process and document type, complete with a RACI and an approval matrix.",
-          },
-          {
-            icon: Workflow,
-            title: "Review and approval",
-            text: "A submitted draft is locked while reviewers assess it. Every named reviewer must approve it, or your administrator can configure a multi-stage approval chain. Reviewers may return it with a reason.",
-            points: ["Reminders to reviewers who have not yet acted"],
-          },
-          {
-            icon: Stamp,
-            title: "Publication on approval",
-            text: "Final approval publishes the document immediately or on a scheduled date. The effective date is recorded, and the previous version is marked as superseded and retained.",
-          },
-          {
-            icon: UserCheck,
-            title: "Acknowledgement tracking",
-            text: "Every member of the audience, whether all employees, a department, a team, a role or named individuals, is asked to read and acknowledge the document. Each acknowledgement is timestamped, and reminders continue until it is completed.",
-            points: ["Each new version requires fresh acknowledgement", "Progress tracked by department"],
-          },
-          {
-            icon: History,
-            title: "Version control",
-            text: "A new version is created with a change summary and goes through review again. Only one version can be in progress at a time, and every earlier version remains on record.",
-          },
-          {
-            icon: CalendarClock,
-            title: "Review scheduling",
-            text: "A review frequency is set for each document. When the review date arrives, the owner is alerted, and a document that is not reviewed in time is marked as expired.",
-          },
-          {
-            icon: Link2,
-            title: "Links to processes, risks and controls",
-            text: "Link each document to the processes, risks and controls it governs, either manually or by accepting AI suggestions, and identify processes that have no supporting policy.",
-          },
         ],
         screens: [
           {
@@ -1611,36 +1109,6 @@ export const PRODUCTS = [
             text: "Access the current version of each document and acknowledge those that apply to them.",
           },
         ],
-        faqs: [
-          {
-            q: "What is policy management software?",
-            a: "Policy management software holds an organisation's policies and procedures in one controlled library and manages their lifecycle: drafting, review, approval, publication, acknowledgement by the people they apply to, periodic review and retention of previous versions. RiskMan GRC records each of these steps against the document.",
-          },
-          {
-            q: "Does it manage standard operating procedures (SOPs) as well as policies?",
-            a: "Yes. Policies and SOPs sit in the same library, each with its own reference number, owner, reviewers, audience and review frequency, and both follow the same review, approval and acknowledgement workflow.",
-          },
-          {
-            q: "How are documents numbered?",
-            a: "The system assigns each document a reference number by type, for example POL-2026-001 or SOP-2026-001, ensuring that numbers are unique and consistent.",
-          },
-          {
-            q: "How is acknowledgement recorded?",
-            a: "When a document is published, every member of its audience is asked to read and acknowledge it. Each acknowledgement is timestamped, reminders are sent automatically for pending acknowledgements, and progress is shown by person and by department.",
-          },
-          {
-            q: "Are previous versions retained?",
-            a: "Yes. When a new version is published, the earlier version is marked as superseded and retained with its approval trail and change summary.",
-          },
-          {
-            q: "What happens when a review falls due?",
-            a: "The owner is alerted when the review date arrives. If the document is not reviewed in time, it is marked as expired, so an outdated policy does not appear to be current.",
-          },
-          {
-            q: "Can a policy be linked to our controls?",
-            a: "Yes. Each document can be linked to the processes, risks and controls it governs, either manually or by accepting AI suggestions, and your team can identify processes that do not yet have a policy.",
-          },
-        ],
       },
 
       /* ---------------------------------------------------------------- */
@@ -1651,9 +1119,6 @@ export const PRODUCTS = [
         name: "Global SOX",
         navLabel: "Global SOX",
         shortName: "Global SOX",
-        seoTitle: "Global SOX Compliance Software for Multi-Entity Groups",
-        seoDescription:
-          "SOX compliance software for groups: one risk and control library across entities, CAE-approved scope, SOX 404 control testing and signed-off reports.",
         heading: "Global SOX Compliance Software",
         // Other names buyers search for. Shown on the page ("Also known as"),
         // so list only names that describe what the software really does.
@@ -1676,121 +1141,15 @@ export const PRODUCTS = [
           { label: "SOX, ICOFR and IFC compliance services", path: "/services/risk-advisory/sox-icofr-ifc" },
           { label: "ITGC and ITAC review services", path: "/services/itgc-itac" },
         ],
-        icon: Globe,
+        icon: Landmark,
         summary:
           "Designed for groups that test the same SOX controls across multiple entities. A single control library, an approved scope, and testing projects that conclude in a signed-off report.",
         tagline: "Your SOX programme across every entity, in one platform",
-        description:
-          "Maintain a single risk and control library for the entire group. Confirm each year which entities are in scope. Run each testing project from the first evidence request through to the final report.",
-        overview:
-          "A group with twenty subsidiaries often maintains twenty versions of the same Risk and Control Matrix (RCM). Global SOX replaces them with a single library. Each control is written once, rolled out to the entities that perform it, and every project tests against that same library. The Chief Audit Executive (CAE) approves the scope and each project before work begins. Evidence is received against each request, Staff Auditors document testing on a workpaper, and the final report is issued only after every control and every management response has been signed off.",
         atAGlance: [
           { label: "Built for", value: "Group SOX teams, CAEs and financial controllers" },
           { label: "Replaces", value: "Separate RCM workbooks for each entity and evidence requested over email" },
           { label: "Runs as", value: "Projects by entity, process and audit period" },
           { label: "Ends with", value: "A final report signed off by the CAE" },
-        ],
-        challenges: [
-          {
-            title: "Inconsistent RCMs across entities",
-            text: "When the group revises a control description, only some subsidiaries update their workbooks. By year end, it is unclear which version of the control was actually tested.",
-          },
-          {
-            title: "Undocumented scoping decisions",
-            text: "The decision on which entities are in scope is often recorded only in an email thread. When the external auditor requests it at year end, it is difficult to produce.",
-          },
-          {
-            title: "Repetitive and untracked evidence requests",
-            text: "Each control owner receives a separate email requesting documents. Responses are incomplete, forwarded or incorrect, and tracking outstanding items requires a separate spreadsheet.",
-          },
-          {
-            title: "No reliable approval trail",
-            text: "Testing is reviewed on a call, responses are agreed over email, and the report is signed off in a meeting. Evidencing these approvals later is time-consuming and unreliable.",
-          },
-        ],
-        outcomes: [
-          "Each control is written once and used by every entity that performs it",
-          "The annual SOX scope is approved by the CAE and retained on record",
-          "Outstanding documents are visible for each control",
-          "Testing reviewed and approved by the Audit Manager and the CAE",
-          "Management responds once testing is complete, rather than control by control",
-        ],
-        capabilities: [
-          {
-            icon: Database,
-            title: "Single risk and control library",
-            text: "Upload your existing RCM or build it on screen. Each control records its type, frequency, COSO component, assertions, sampling criteria and testing steps. A master control can be rolled out to sub-entities, cloned to another entity, or edited once and applied across all entities.",
-            points: [
-              "Automated, manual or semi-manual; preventive, detective or corrective",
-              "Classified as Operational, Financial, ITGC, ELC or Stat Compliance",
-            ],
-          },
-          {
-            icon: FileSpreadsheet,
-            title: "Validated Excel upload",
-            text: "No data is saved until the file passes validation. Every error is displayed in a preview grid, where it can be corrected before the upload is committed. Alternatively, the error report can be downloaded and corrected in Excel.",
-            points: [
-              "Templates for RCM, Risk Master and Control Master",
-              "Complete history of every upload and the user who performed it",
-            ],
-          },
-          {
-            icon: Stamp,
-            title: "Approval-controlled library changes",
-            text: "When an Audit Manager edits, adds, deletes or links a risk or control, the change is submitted to the CAE as a change request. The CAE reviews exactly which fields have changed and either approves the request or returns it with a comment.",
-            points: [
-              "Deleted records can be restored",
-              "Every change is logged with its previous and new value",
-            ],
-          },
-          {
-            icon: CalendarCheck,
-            title: "Annual SOX applicability",
-            text: "List every entity and sub-entity, mark each as Yes or No, and submit the list to the CAE. Once approved, it is locked. If the scope changes during the year, a new version is raised, for example SOXA-2026-000001 v2, and the previous version is archived.",
-          },
-          {
-            icon: FolderOpen,
-            title: "CAE-approved testing projects",
-            text: "Select a control-wise or entity-wise approach, the audit period, and the processes and entities in scope. Exclude any deferred controls, assign staff by entity, process or control with start and due dates, and submit the project to the CAE.",
-            points: [
-              "The CAE can defer or reinstate controls during approval",
-              "Scope can be limited to the entities marked Yes in the applicability",
-              "Projects can be closed or reopened as required",
-            ],
-          },
-          {
-            icon: Send,
-            title: "Evidence requests and uploads",
-            text: "The data requirements for each control form its Information and Document Request (IDR). Staff submit it to the Audit Manager, who approves it and releases it immediately or on a scheduled date. Control owners then upload files against each line, or upload all files at once and allow the system to match them to requests by name.",
-            points: [
-              "Process Owner and Business Head are copied as escalation contacts",
-              "Further evidence can be requested through an Additional Data Request (ADR)",
-              "Files that do not meet the request can be returned with a reason",
-            ],
-          },
-          {
-            icon: ClipboardCheck,
-            title: "Workpapers and review",
-            text: "Staff record the population, sample, exceptions and test steps, rate design and operating effectiveness, and conclude each control as Pass or Fail. Each failed control receives a gap analysis with root cause and recommendation. The review then proceeds to the Audit Manager and on to the CAE.",
-            points: [
-              "Multiple controls can be approved or returned at once",
-            ],
-          },
-          {
-            icon: ShieldAlert,
-            title: "Management response",
-            text: "Responses open for all failed controls together, once testing of the entire project is complete. The control owner records the response, action plan, responsible owner and target date. The Process Owner or Business Head approves it first, followed by audit staff, the Audit Manager and the CAE.",
-          },
-          {
-            icon: BarChart3,
-            title: "Reports and analytics",
-            text: "Each project provides a live view of testing progress, effectiveness rate, deficiencies by process and staff workload. The final report is issued once all items are approved and can be downloaded as a PDF, organised by entity or by control.",
-          },
-          {
-            icon: MessagesSquare,
-            title: "Chat and reminders",
-            text: "Each control has a dedicated chat thread with the client contacts, so queries about a document remain alongside it. Your administrator configures which reminders are sent, on which days and to whom, so overdue items are followed up without manual effort.",
-          },
         ],
         lifecycle: [
           {
@@ -1885,36 +1244,6 @@ export const PRODUCTS = [
             text: "Act as escalation contacts on each control and as first approvers of the management response.",
           },
         ],
-        faqs: [
-          {
-            q: "What is SOX compliance software?",
-            a: "SOX compliance software supports the work the Sarbanes-Oxley Act requires, particularly Section 404 testing of internal control over financial reporting (ICFR): maintaining the Risk and Control Matrix, scoping entities, collecting evidence, testing controls, documenting failed controls and management responses, and reporting. Global SOX covers each of these steps across multiple entities.",
-          },
-          {
-            q: "How is SOX evidence collected and tracked?",
-            a: "Each control has an Information and Document Request (IDR). Control owners upload files against it, and Staff Auditors accept them, return them or raise an Additional Data Request. The evidence stays with the control and its workpaper, ready for review by the Audit Manager, the CAE and the external auditor.",
-          },
-          {
-            q: "Why is the module called Global SOX?",
-            a: "It is designed for groups. Your organisation maintains a single set of risks and controls and rolls it out to every entity, sub-entity and division that uses it. A single project and a single report can cover multiple entities.",
-          },
-          {
-            q: "How does Global SOX differ from Control Testing?",
-            a: "Control Testing is suited to a single entity running a testing project. Global SOX adds the capabilities a group requires: a shared control library with approved changes, annual scope approval, CAE approval of each project, scheduled IDR release, Additional Data Requests, and an extended approval chain for management responses.",
-          },
-          {
-            q: "Can we import our existing RCM?",
-            a: "Yes. Download the template, enter your RCM, and upload it. Any issues, such as a missing owner or an unrecognised entity, are shown in the preview and can be corrected before any data is saved.",
-          },
-          {
-            q: "Can the approval workflow be configured?",
-            a: "Yes. Your administrator defines who approves library changes, scope and testing, with up to four stages for each. By default, approval is by the Audit Manager followed by the CAE.",
-          },
-          {
-            q: "Why do management responses not open immediately?",
-            a: "This ensures management sees the complete picture. Responses open once every control in the project has been tested and approved, and all failed controls are then sent together.",
-          },
-        ],
       },
 
       /* ---------------------------------------------------------------- */
@@ -1925,9 +1254,6 @@ export const PRODUCTS = [
         name: "GIAS by IIA Global",
         navLabel: "GIAS",
         shortName: "GIAS",
-        seoTitle: "GIAS Conformance Software: IIA Standards Self-Assessment",
-        seoDescription:
-          "Assess your internal audit function against the IIA Global Internal Audit Standards: evidence by standard, rated conformance, action plans and a Board QAIP report.",
         heading: "Global Internal Audit Standards (GIAS) Conformance Software",
         // Other names buyers search for. Shown on the page ("Also known as"),
         // so list only names that describe what the software really does.
@@ -1946,107 +1272,15 @@ export const PRODUCTS = [
         relatedServices: [
           { label: "Risk-based internal audit services", path: "/services/risk-advisory/rbia" },
         ],
-        icon: BadgeCheck,
+        icon: Award,
         summary:
           "The internal audit function's own self-check against the Global Internal Audit Standards. Evidence is gathered and rated for every standard, gaps become action plans, and the results go to the Board in a QAIP report.",
         tagline: "Conformance with the Global Internal Audit Standards, evidenced standard by standard",
-        description:
-          "Run periodic and ongoing internal assessments against the 2024 Standards. Collect evidence once, rate it, roll the ratings up to principles and domains, and report conformance to the Board.",
-        overview:
-          "The Global Internal Audit Standards ask every internal audit function to assess its own conformance and report the results to the Board. Most teams do this in a spreadsheet with a column for each standard and a folder of documents beside it. GIAS replaces both. The standards library is built in, with all 5 domains, 15 principles and 52 standards. An assessment creates evidence tasks for the people who hold each document, a reviewer rates what they submit, and the ratings roll up from evidence to standard, principle and domain. Gaps become action plans with an owner and a target date. The assessment ends with a Board QAIP report that is frozen as final when the assessment closes.",
         atAGlance: [
           { label: "Built for", value: "Chief Audit Executives, audit managers and quality teams" },
           { label: "Replaces", value: "Conformance spreadsheets and folders of evidence kept by hand" },
           { label: "Runs as", value: "Periodic, ongoing and pre-EQA internal assessments" },
           { label: "Ends with", value: "A Board QAIP report, frozen when the assessment closes" },
-        ],
-        challenges: [
-          {
-            title: "New Standards, more to evidence",
-            text: "The 2024 Standards reorganised the requirements into domains, principles and standards, and added new ones. A conformance checklist written for the old framework no longer maps cleanly.",
-          },
-          {
-            title: "The same document, uploaded many times",
-            text: "The audit charter or the annual plan supports several standards. In a spreadsheet it is attached or referenced separately for each one, and the copies drift apart.",
-          },
-          {
-            title: "Ratings that cannot be traced",
-            text: "A standard is marked Generally Conforms, but nobody can show which evidence the rating rests on or who reviewed it.",
-          },
-          {
-            title: "A Board report assembled by hand",
-            text: "Each year the QAIP results are rebuilt in slides from the spreadsheet, with no record of what changed since the last assessment.",
-          },
-        ],
-        outcomes: [
-          "Every standard carries the evidence its rating is based on",
-          "One upload counts for every standard it confirms",
-          "Ratings roll up from evidence to standard, principle and domain",
-          "Gaps are tracked as action plans until they are closed",
-          "The Board receives a QAIP report with the change since the last assessment",
-        ],
-        capabilities: [
-          {
-            icon: BookOpen,
-            title: "Built-in Standards library",
-            text: "All 5 domains, 15 principles and 52 standards of the Global Internal Audit Standards, with their Essential Conditions for the Board and senior management. Standards introduced in 2024 are marked as new, and you can add requirements from local regulation alongside them.",
-            points: [
-              "Browse as a table, as a tree or as the full requirement text",
-              "The library is versioned: your organisation chooses when to adopt a new version, and running assessments stay on theirs",
-            ],
-          },
-          {
-            icon: Database,
-            title: "Evidence master",
-            text: "68 evidence items, each linked to the standards it confirms and collected at its own frequency. One upload counts for every standard it confirms, so the audit charter is provided once rather than for each requirement.",
-          },
-          {
-            icon: CalendarCheck,
-            title: "Periodic, ongoing and pre-EQA assessments",
-            text: "A periodic assessment covers Domains I to IV for the whole function. An ongoing assessment covers Domain V, rated project by project on the engagements you sample. A pre-EQA assessment covers every domain, including the evidence collected once every five years, so you can check readiness before an external quality assessment.",
-          },
-          {
-            icon: Send,
-            title: "Evidence tasks",
-            text: "Starting an assessment creates an evidence task for each owner, based on its scope and the frequency of each item. Owners upload files or link a record that already exists in another RiskMan GRC module, state whether the evidence is available, and submit.",
-            points: [
-              "Link records from Risk Based Internal Audit, ERM, Global SOX, Control Testing and Policy and SOP",
-              "Bulk upload and Excel import",
-            ],
-          },
-          {
-            icon: ClipboardCheck,
-            title: "Review and rating",
-            text: "The reviewer rates each piece of evidence as Generally Conforms, Partially Conforms, Non-Conformance or Not Applicable, or returns it with a reason. Ratings roll up to each standard by the rule you choose, weakest evidence or majority, and can be set manually where judgement is needed.",
-            points: [
-              "Principles and domains rated Generally, Partially or Not Achieved",
-              "An internal assessment score: GC 100, PC 50, NC 0, with N/A left out",
-            ],
-          },
-          {
-            icon: ListChecks,
-            title: "Observations and action plans",
-            text: "Record each gap as a minor or significant opportunity for continuous improvement, or as a recommendation, and raise an action plan with an owner, priority and target date. The owner updates its implementation status, audit reviews it, and an action that has not been implemented cannot be closed.",
-          },
-          {
-            icon: MessagesSquare,
-            title: "Stakeholder surveys",
-            text: "Send stakeholder and post-engagement surveys to business heads, process owners and control owners. Each survey has five questions scored from 1 to 5 with room for comments, and the averages feed the dashboard and the Board report.",
-          },
-          {
-            icon: BarChart3,
-            title: "Dashboard and Board QAIP report",
-            text: "See domain ratings, a principle heat map, a standards scorecard, evidence completeness, open actions by age and the trend against the previous assessment, overall or one assessment at a time. The Board QAIP report covers the conclusions, results, action plans, nonconformance disclosures, Board oversight, stakeholder feedback and the change since last time.",
-            points: [
-              "Download the report as a PDF; the copy made at close is kept as final",
-              "Export any list to Excel",
-            ],
-          },
-          {
-            icon: Bell,
-            title: "Reminders and escalation",
-            text: "Owners are notified when tasks are assigned, when evidence is due or returned, and when action plans need attention. Overdue items are escalated after the number of days your administrator sets.",
-          },
         ],
         lifecycle: [
           {
@@ -2119,35 +1353,69 @@ export const PRODUCTS = [
             text: "Answer stakeholder and post-engagement surveys. Business Heads also see the summary dashboard.",
           },
         ],
-        faqs: [
+      },
+      /* ---------------------------------------------------------------- */
+      /* 8. AI Capability                                                  */
+      /* ---------------------------------------------------------------- */
+      {
+        slug: "ai-powered-audit-software",
+        name: "AI Capability",
+        navLabel: "AI Capability",
+        shortName: "AI Capability",
+        heading: "AI Capability: Document and Payroll Verification Software",
+        relatedServices: [
+          { label: "Forensics and investigation", path: "/services/forensics-investigation" },
+        ],
+        icon: BrainCircuit,
+        summary:
+          "Checks supplier documents for signs of forgery, and reconciles payroll with PF ECR and ESIC filings for every employee.",
+        tagline: "Document forgery checks and PF and ESIC payroll reconciliation in one module",
+        atAGlance: [
+          { label: "Built for", value: "Internal audit, forensic, HR and payroll compliance teams" },
+          { label: "Replaces", value: "Checking documents by eye and matching ECR PDFs by hand" },
+          { label: "Works with", value: "PDF, JPG and PNG documents, payroll Excel files, ECR and ESIC PDFs" },
+          { label: "Ends with", value: "Explained findings and reports for the audit file" },
+        ],
+        separateFlows: true,
+        flowLead: "The two workspaces run separately, each from upload to report.",
+        flow: [
           {
-            q: "What are the Global Internal Audit Standards?",
-            a: "The Global Internal Audit Standards are issued by The Institute of Internal Auditors (IIA) and took effect on 9 January 2025. They organise the requirements for internal auditing into 5 domains, 15 principles and 52 standards, and they require each internal audit function to assess its conformance through a Quality Assurance and Improvement Programme.",
+            title: "Document verification",
+            steps: [
+              { title: "Upload documents", text: "Add a single file, several files or a whole folder.", result: "Files queued for analysis" },
+              { title: "Run the forensic checks", text: "Each layer runs on its own. Scanned pages are read with OCR on the server.", result: "Findings with severity and confidence" },
+              { title: "Review the findings", text: "Open the marked areas on the page, then confirm each finding or mark it as a false positive.", who: "Reviewer", result: "Risk score from 0 to 100" },
+              { title: "Download the report", text: "The report covers the verdict, findings, checks performed and chain of custody.", result: "PDF or Word report" },
+            ],
           },
           {
-            q: "What is GIAS conformance software?",
-            a: "Software that helps an internal audit function show how it conforms with the Standards: which evidence supports each standard, how it was rated and by whom, which gaps remain and what is being done about them. RiskMan GRC's GIAS module does this and produces the QAIP report for the Board.",
+            title: "PF and ESIC reconciliation",
+            steps: [
+              { title: "Upload", text: "Add the payroll Excel and the ECR or ESIC PDFs for the same month." },
+              { title: "Preview", text: "Check that every file was read correctly before anything is compared." },
+              { title: "Match columns", text: "Confirm the Excel columns, pre-filled from your last run, and pair vendors with their PDFs." },
+              { title: "Review and export", text: "Follow up the employees who are missing or different, then export the results.", result: "Excel or Word report" },
+            ],
           },
-          {
-            q: "What is the difference between periodic and ongoing assessments?",
-            a: "A periodic assessment covers Domains I to IV and looks at the function as a whole. An ongoing assessment covers Domain V, Performing Internal Audit Services, and is rated project by project on the engagements you sample.",
-          },
-          {
-            q: "Can we prepare for an external quality assessment?",
-            a: "Yes. A pre-EQA assessment covers every domain, including evidence that is collected only once every five years, so you can find and close gaps before the external assessors arrive.",
-          },
-          {
-            q: "How are ratings calculated?",
-            a: "Each piece of evidence is rated Generally Conforms, Partially Conforms, Non-Conformance or Not Applicable. The rating rolls up to the standard by the rule you choose, weakest evidence or majority, or is set manually, and then to principles and domains. The labels can be changed to match your methodology.",
-          },
-          {
-            q: "Can we reuse evidence from other RiskMan GRC modules?",
-            a: "Yes. Evidence owners can link a record that already exists in Risk Based Internal Audit, Enterprise Risk Management, Global SOX, Control Testing or Policy and SOP instead of uploading it again.",
-          },
-          {
-            q: "What happens when the IIA updates the Standards?",
-            a: "The library is versioned. When a new version is published, your organisation chooses when to adopt it, and assessments already running stay on the version they started with.",
-          },
+        ],
+        deliverables: [
+          "Forensic document report in PDF or Word",
+          "Batch workbook with every document and check",
+          "PF ECR reconciliation report",
+          "ESIC reconciliation report",
+          "Vendor compliance scorecard",
+          "Compiled KYC list and filled pay sheet",
+        ],
+        standards: [
+          { name: "EPFO ECR", note: "Payroll is compared with the member details in the monthly Electronic Challan cum Return." },
+          { name: "ESIC contributions", note: "Payroll is compared with the contribution history by IP Number and employer code." },
+          { name: "GST invoice rules", note: "GSTIN format and check digit, the CGST, SGST and IGST structure, and invoice totals." },
+          { name: "CCA India root certificates", note: "Used to verify the chain of trust behind digital signatures in PDFs." },
+        ],
+        roles: [
+          { role: "Internal auditors and investigators", text: "Upload documents, review findings and attach the report to the audit file." },
+          { role: "HR and payroll compliance teams", text: "Run the monthly PF and ESIC reconciliations and follow up differences with vendors." },
+          { role: "Administrators", text: "Control who can use the module and whether AI review is switched on." },
         ],
       },
     ],

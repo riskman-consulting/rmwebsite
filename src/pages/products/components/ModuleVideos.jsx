@@ -33,13 +33,18 @@ const Cta = ({ cta }) => {
  * opens the page with this section as the hero — breadcrumb, h1 and video —
  * and ModuleHero follows it. Modules without a video skip it entirely.
  *
- * A module's `videoSection` in productsData overrides the heading copy and can
- * add a call-to-action; without it the generic walkthrough heading is used.
+ * With one video, its Sanity title and description are the section's heading
+ * and text. With several, each video carries its own title and description, and
+ * the heading comes from the module's `videoSection` in productsData (or a
+ * generic walkthrough heading). `videoSection` can also add a call-to-action.
  *
  * `preload="metadata"` keeps the page light — only the duration and first
  * frame load until the visitor presses play.
  */
-const ModuleVideos = ({ product, mod, videos }) => (
+const ModuleVideos = ({ product, mod, videos }) => {
+  const single = videos.length === 1 ? videos[0] : null;
+
+  return (
   <section
     id="videos"
     className="border-b bg-bgLight dark:bg-bgDark border-borderLight dark:border-borderDark"
@@ -65,10 +70,11 @@ const ModuleVideos = ({ product, mod, videos }) => (
               the module heading in ModuleHero, which names the software
               category people search for. */}
           <h2 className="text-[1.75rem] md:text-[2rem] xl:text-[2.5rem] font-heading font-bold leading-[1.15] text-brandDark dark:text-white">
-            {toTitleCase(mod.videoSection?.title || `${mod.shortName} Walkthrough`)}
+            {toTitleCase(single?.title || mod.videoSection?.title || `${mod.shortName} Walkthrough`)}
           </h2>
-          <p className="mt-4 max-w-[62ch] text-sm leading-relaxed text-gray-600 dark:text-white/70">
-            {mod.videoSection?.lead ||
+          <p className="mt-4 max-w-[62ch] text-sm leading-relaxed whitespace-pre-line text-gray-600 dark:text-white/70">
+            {single?.description ||
+              mod.videoSection?.lead ||
               "A short tour of the module, recorded on the working product."}
           </p>
           {mod.videoSection?.cta && <Cta cta={mod.videoSection.cta} />}
@@ -104,22 +110,23 @@ const ModuleVideos = ({ product, mod, videos }) => (
                 </video>
               </div>
 
-              <figcaption className="mt-3">
+              {!single && <figcaption className="mt-3">
                 <h3 className="text-lg font-heading mb-2 font-semibold text-brandDark dark:text-white">
                   {toTitleCase(video.title)}
                 </h3>
-                {video.caption && (
-                  <p className="text-sm leading-relaxed md:text-base text-gray-800 dark:text-white/80">
-                    {video.caption}
+                {video.description && (
+                  <p className="text-sm leading-relaxed whitespace-pre-line md:text-base text-gray-800 dark:text-white/80">
+                    {video.description}
                   </p>
                 )}
-              </figcaption>
+              </figcaption>}
             </figure>
           ))}
         </div>
       </div>
     </div>
   </section>
-);
+  );
+};
 
 export default ModuleVideos;

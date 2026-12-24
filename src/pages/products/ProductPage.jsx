@@ -1,47 +1,37 @@
 import React from "react";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
-import { ArrowRight, Check } from "lucide-react";
-import { PRODUCTS } from "./productsData";
+import { ArrowRight } from "lucide-react";
+import { PRODUCTS, getModule } from "./productsData";
+import { GRC_CONTENT } from "./productsContent";
 import { productSeo } from "./productsSeo";
 import DocSection from "./components/DocSection";
 import ModuleCta from "./components/ModuleCta";
 import ModuleFaqs from "./components/ModuleFaqs";
 import ModuleAlsoKnownAs from "./components/ModuleAlsoKnownAs";
+import {
+  ImpactSection,
+  ChooseSection,
+  ProcessSection,
+  WhySection,
+  PRIMARY_BUTTON,
+} from "./components/ContentSections";
 
 // Real product screens for the hero: a testing project behind, the action
 // tracker in front
 import heroBack from "../../assets/products/riskman-grc/control-testing/project-dashboard.webp";
 import heroFront from "../../assets/products/riskman-grc/atr/dashboard-01-analytics.webp";
 import { toTitleCase } from "../../utils/titleCase";
+import { HERO_TONE } from "../../utils/sectionTones";
 
 const product = PRODUCTS[0];
 const seo = productSeo(product);
-const moduleLink = (slug) => `${product.path}/${slug}`;
+const content = GRC_CONTENT.overview;
 
 const FACTS = [
-  { value: "6", label: "modules" },
+  { value: String(product.modules.length), label: "modules" },
   { value: "1", label: "platform for audit, risk and compliance" },
   { value: "0", label: "spreadsheets to reconcile" },
-];
-
-const REASONS = [
-  {
-    title: "A single source of record",
-    text: "Plans, risks, controls and actions are held in one place, so every stakeholder works from the same version.",
-  },
-  {
-    title: "A complete approval trail",
-    text: "Every review and sign-off is recorded with the approver and the date, ready for examination by auditors and regulators.",
-  },
-  {
-    title: "Evidence held with the work",
-    text: "Documents are attached to the control or action they support, rather than circulated by email.",
-  },
-  {
-    title: "Reporting from live data",
-    text: "Dashboards and reports are generated from the underlying record, so reports and working files remain consistent.",
-  },
 ];
 
 const ROLES = [
@@ -97,23 +87,16 @@ const ProductPage = () => {
       </Helmet>
 
       {/* Intro */}
-      <section>
+      <section className={HERO_TONE}>
         <div className="container py-12 md:py-16 lg:pb-20">
           <div className="grid items-center grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-5">
               <p className="mb-3 text-sm text-brandNavy/55 dark:text-white/45">Products</p>
               <h1 className="text-[1.75rem] md:text-[2rem] xl:text-[2.5rem] font-heading font-bold leading-tight text-brandDark dark:text-white">
-                {product.name}
-                {/* Names the category for generic "GRC software" searches */}
-                <span className="block mt-2 text-lg md:text-xl font-semibold leading-snug text-brandNavy/80 dark:text-white/80">
-                  {product.headingSuffix}
-                </span>
+                {content.headline}
               </h1>
-              <p className="mt-3 text-base font-medium leading-snug text-brandPrimary dark:text-brandGold [text-wrap:balance]">
-                {product.tagline}
-              </p>
               <p className="mt-4 max-w-[62ch] text-sm leading-relaxed text-gray-600 dark:text-white/70">
-                {product.summary}
+                {content.intro}
               </p>
 
               <dl className="grid grid-cols-3 gap-4 mt-7 max-w-md">
@@ -129,19 +112,16 @@ const ProductPage = () => {
               </dl>
 
               <div className="flex flex-col gap-3 mt-8 sm:flex-row sm:items-center">
+                <a href="#modules" className={PRIMARY_BUTTON}>
+                  {content.button}
+                </a>
                 <Link
                   to="/contact"
-                  className="inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold transition-colors rounded-md bg-brandPrimary dark:bg-brandGold text-white dark:text-brandDark hover:bg-brandNavy dark:hover:bg-brandAccent"
-                >
-                  Request a Demo
-                </Link>
-                <a
-                  href="#modules"
                   className="inline-flex items-center justify-center gap-1.5 px-2 py-2.5 text-sm font-semibold transition-colors text-brandPrimary dark:text-brandGold hover:underline underline-offset-4"
                 >
-                  Explore the Modules
+                  Request a Demo
                   <ArrowRight className="w-4 h-4" />
-                </a>
+                </Link>
               </div>
             </div>
 
@@ -153,27 +133,25 @@ const ProductPage = () => {
       </section>
 
       {/* Modules */}
-      <DocSection
-        id="modules"
-        title="RiskMan GRC modules"
-        lead="Six modules on a single platform, sharing your entities, processes, users and approval configuration."
-      >
-        <ul className="border-t border-borderLight dark:border-borderDark">
-          {product.modules.map((mod) => {
-            const Icon = mod.icon;
+      <DocSection id="modules" wide title={content.core.title} lead={content.core.lead}>
+        <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {content.core.items.map((item) => {
+            const Icon = getModule(product.slug, item.slug).icon;
             return (
-              <li key={mod.slug} className="border-b border-borderLight dark:border-borderDark">
-                <Link to={moduleLink(mod.slug)} className="flex items-start gap-4 py-5 group">
-                  <Icon aria-hidden="true" className="flex-shrink-0 w-5 h-5 mt-0.5 text-brandPrimary dark:text-brandGold" />
-                  <span className="flex-1">
-                    <span className="block text-base font-heading font-semibold text-brandDark dark:text-white group-hover:text-brandPrimary dark:group-hover:text-brandGold">
-                      {mod.heading || mod.name}
-                    </span>
-                    <span className="block mt-1 text-[15px] leading-relaxed text-gray-800 dark:text-white/80">
-                      {mod.summary}
-                    </span>
+              <li key={item.slug}>
+                <Link
+                  to={`${product.path}/${item.slug}`}
+                  className="flex flex-col h-full p-5 transition-all duration-200 border rounded-xl group bg-surfaceLight dark:bg-surfaceDark border-borderLight dark:border-borderDark hover:border-brandAccent hover:shadow-lg"
+                >
+                  <span className="flex items-center justify-center w-12 h-12 mb-4 transition-colors rounded-xl bg-brandPrimary text-brandAccent group-hover:bg-brandAccent group-hover:text-brandDark">
+                    <Icon aria-hidden="true" className="w-6 h-6" strokeWidth={1.75} />
                   </span>
-                  <ArrowRight className="flex-shrink-0 w-4 h-4 mt-1 transition-transform text-brandNavy/40 dark:text-white/40 group-hover:translate-x-0.5 group-hover:text-brandPrimary dark:group-hover:text-brandGold" />
+                  <h3 className="text-base font-semibold leading-snug font-heading text-brandDark dark:text-white">{item.title}</h3>
+                  <p className="mt-2 mb-4 text-sm leading-relaxed text-gray-800 dark:text-white/80">{item.text}</p>
+                  <span className="inline-flex items-center gap-1.5 mt-auto text-sm font-semibold text-brandPrimary dark:text-brandGold">
+                    View module
+                    <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
+                  </span>
                 </Link>
               </li>
             );
@@ -181,24 +159,10 @@ const ProductPage = () => {
         </ul>
       </DocSection>
 
-      {/* Why */}
-      <DocSection
-        id="why"
-        title="Why organisations choose RiskMan GRC"
-        lead="Most governance activities already follow a defined process. What is usually missing is a single system in which that process is recorded."
-      >
-        <div className="grid grid-cols-1 gap-x-10 gap-y-7 sm:grid-cols-2">
-          {REASONS.map((reason) => (
-            <article key={reason.title}>
-              <h3 className="text-lg font-heading flex items-start gap-2 mb-1.5 font-semibold leading-snug text-brandDark dark:text-white">
-                <Check className="flex-shrink-0 w-4 h-4 mt-1 text-brandPrimary dark:text-brandGold" strokeWidth={2.5} />
-                {toTitleCase(reason.title)}
-              </h3>
-              <p className="pl-6 text-[15px] leading-relaxed text-gray-800 dark:text-white/80">{reason.text}</p>
-            </article>
-          ))}
-        </div>
-      </DocSection>
+      <ImpactSection impact={content.impact} to="#modules" />
+      <ChooseSection choose={content.choose} expect={content.expect} to="#modules" />
+      <ProcessSection process={content.process} />
+      <WhySection why={content.why} to="#modules" />
 
       {/* Who */}
       <DocSection id="who" title="Who it is for" lead="Each team works in its own module while sharing a single, consistent record.">
@@ -212,11 +176,10 @@ const ProductPage = () => {
         </dl>
       </DocSection>
 
-      {/* Same component as the module pages; reads `faqs` from the product */}
-      <ModuleFaqs mod={product} />
+      <ModuleFaqs mod={content} />
       <ModuleAlsoKnownAs mod={product} />
 
-      <ModuleCta mod={ctaFor} />
+      <ModuleCta mod={ctaFor} final={content.final} to="#modules" />
     </div>
   );
 };

@@ -4,12 +4,12 @@ import { Link } from "react-router-dom";
 import { ArrowRight, Phone } from "lucide-react";
 
 /**
- * Closing call to action. Pitched at the scoping review rather than at a sale,
- * which is what the first conversation actually is.
+ * Closing call to action. The copy comes from the page's content file.
  */
 const CTASection = ({
   heading,
   body,
+  button,
   className = "bg-surfaceLight dark:bg-surfaceDark",
 }) => (
   <section className={`py-16 ${className}`}>
@@ -31,11 +31,10 @@ const CTASection = ({
             Next step
           </span>
           <h2 className="mb-4 text-2xl md:text-3xl lg:text-4xl font-bold leading-tight font-heading text-white">
-            {heading || "Not sure which group you need?"}
+            {heading}
           </h2>
           <p className="mb-8 text-[15px] leading-relaxed text-white/70">
-            {body ||
-              "Most engagements start with a short review of your current close, controls and reporting. We will tell you where the gaps are before you commit to anything."}
+            {body}
           </p>
 
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -44,7 +43,7 @@ const CTASection = ({
               className="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-black tracking-wide uppercase transition-all duration-200 rounded-full bg-brandAccent text-brandDark hover:opacity-90"
             >
               <Phone className="w-4 h-4" />
-              Talk to our FAAS team
+              {button}
             </Link>
             <Link
               to="/contact"

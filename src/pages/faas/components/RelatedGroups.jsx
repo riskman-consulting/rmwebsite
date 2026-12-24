@@ -3,13 +3,14 @@ import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { FAAS_BASE_PATH, FAAS_GROUPS } from "../faasData";
+import { TONES } from "../../../utils/sectionTones";
 
 /** The rest of the practice, from inside a group page. */
 const RelatedGroups = ({ currentSlug }) => {
   const others = FAAS_GROUPS.filter((group) => group.slug !== currentSlug);
 
   return (
-    <section className="py-16 bg-bgLight dark:bg-bgDark">
+    <section className={`py-16 ${TONES.blue}`}>
       <div className="container">
         <div className="flex flex-col gap-3 mb-8 sm:flex-row sm:items-end sm:justify-between md:mb-10">
           <div>

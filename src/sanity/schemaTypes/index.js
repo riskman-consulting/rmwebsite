@@ -16,6 +16,7 @@ import { eventsPage } from './eventsPage'
 import { photo } from './photo'
 import { engagement } from './engagement'
 import leader from './leader'
+import { contactPerson } from './contactPerson'
 import { industry } from './industry'
 import { bannerCta } from './bannerCta'
 import { service } from './service'
@@ -55,6 +56,7 @@ export const schemaTypes = [
     eventRecognitionMedia,
     engagement,
     leader,
+    contactPerson,
     industry,
     bannerCta,
     service,

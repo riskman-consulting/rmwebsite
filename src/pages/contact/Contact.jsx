@@ -1,33 +1,18 @@
-import React, { useState } from "react";
+import React, { useEffect } from "react";
 import { Helmet } from "react-helmet-async";
 import { Mail, Phone, MapPin, Award, Shield, Zap, TrendingUp, MessageSquare, Calendar, HeadphonesIcon, ArrowRight, ExternalLink } from "lucide-react";
-import { teamsImages } from "../../assets/teams";
+import { useContactStore } from "../../store/contact";
+import { urlFor } from "../../utils/sanityImage";
 import HeroSection from "./HeroSection";
 import FormSection from './FormSection';
 
 export default function Contact() {
-  const locationData = [
-    {
-      location: "Kolkata, India",
-      founder: "Prasen Pal",
-      image: "https://res.cloudinary.com/dwbcjcqdt/image/upload/c_limit,w_400,q_auto,f_auto/v1768906075/Prasen_pal_xe5jx8.webp",
-    },
-    {
-      location: "Gurgaon, India",
-      founder: "Arpit Garg",
-      image: teamsImages.arpitSir
-    },
-    {
-      location: "Chennai, India",
-      founder: "Narayanan Rajendran",
-      image: "https://res.cloudinary.com/dwbcjcqdt/image/upload/v1768904950/narayanan_er15xk.webp"
-    },
-    {
-      location: "Mumbai, India",
-      founder: "Jitendra Khimavat",
-      image: "https://res.cloudinary.com/dwbcjcqdt/image/upload/v1768898657/jitendra_s8wq8i.webp"
-    }
-  ];
+  const contacts = useContactStore((state) => state.contacts);
+  const fetchContacts = useContactStore((state) => state.fetchContacts);
+
+  useEffect(() => {
+    fetchContacts();
+  }, [fetchContacts]);
 
   const officeFeatures = [
     { icon: <MessageSquare className="w-8 h-8 text-brandGold" />, title: "Initial Consultation", description: "Initial 30-minute high-level risk assessment." },
@@ -69,6 +54,7 @@ export default function Contact() {
       </section>
 
       {/* ================= LOCATION MAP ================= */}
+      {contacts.length > 0 && (
       <section className="relative py-16 overflow-hidden bg-brandDark">
         {/* Abstract Background Shapes */}
         <div className="absolute top-0 left-0 w-full h-full pointer-events-none opacity-10">
@@ -90,24 +76,24 @@ export default function Contact() {
           </div>
 
           <div className="flex flex-wrap justify-center gap-8">
-            {locationData.map((loc, i) => (
+            {contacts.map((person) => (
               <div 
-                key={i} 
+                key={person._id}
                 className="w-full sm:w-[280px] group bg-white/5 backdrop-blur-md border border-white/10 p-6 rounded-[2.5rem] hover:bg-white/10 hover:border-brandGold/50 transition-all duration-500"
               >
                 <div className="relative w-32 h-32 mx-auto mb-6">
                   <div className="absolute inset-0 transition-all duration-500 scale-105 rounded-full opacity-0 bg-brandGold group-hover:opacity-20 blur-md" />
                   <img 
-                    src={loc.image} 
-                    alt={loc.founder} 
+                    src={urlFor(person.image).width(400).height(400).fit("crop").auto("format").url()}
+                    alt={person.name}
                     className="object-cover object-top w-full h-full transition-colors duration-500 border-4 rounded-full border-white/10 group-hover:border-brandGold"
                   />
                 </div>
                 <div className="text-center">
-                  <h3 className="text-lg md:text-xl font-bold text-white transition-colors group-hover:text-brandGold">{loc.founder}</h3>
+                  <h3 className="text-lg md:text-xl font-bold text-white transition-colors group-hover:text-brandGold">{person.name}</h3>
                   <div className="flex items-center justify-center gap-2 mt-3 text-gray-400 transition-colors group-hover:text-white">
                     <MapPin size={16} className="text-brandGold" />
-                    <span className="text-sm font-medium tracking-wide">{loc.location}</span>
+                    <span className="text-sm font-medium tracking-wide">{person.location}</span>
                   </div>
                 </div>
               </div>
@@ -115,6 +101,7 @@ export default function Contact() {
           </div>
         </div>
       </section>
+      )}
 
       {/* ================= CTA SECTION ================= */}
       <section className="container max-w-5xl py-16">

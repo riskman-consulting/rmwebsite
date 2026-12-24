@@ -38,6 +38,7 @@ const PAGES = [
   ['/products/riskman-grc/policy', 'Module — Policy and SOP'],
   ['/products/riskman-grc/global-sox', 'Module — Global SOX'],
   ['/products/riskman-grc/gias', 'Module — GIAS'],
+  ['/products/riskman-grc/ai-powered-audit-software', 'Module — AI Capability'],
   ['/industries', 'Industries'],
   ['/blogs', 'Blog'],
   ['/careers', 'Careers'],

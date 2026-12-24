@@ -11,6 +11,10 @@ const ModuleAlsoKnownAs = ({ mod }) => {
   const aka = mod.alsoKnownAs;
   if (!aka?.terms?.length) return null;
 
+  // A name the paragraph already uses is not repeated as a tag below it
+  const text = aka.text.toLowerCase();
+  const terms = aka.terms.filter((term) => !text.includes(term.toLowerCase()));
+
   return (
     <DocSection
       id="also-known-as"
@@ -18,8 +22,8 @@ const ModuleAlsoKnownAs = ({ mod }) => {
       lead="Different teams use different names for the same kind of software."
     >
       <p className="text-[15px] leading-relaxed text-gray-800 dark:text-white/80">{aka.text}</p>
-      <ul className="flex flex-wrap gap-2 mt-5" aria-label="Other names for this software">
-        {aka.terms.map((term) => (
+      {terms.length > 0 && <ul className="flex flex-wrap gap-2 mt-5" aria-label="Other names for this software">
+        {terms.map((term) => (
           <li
             key={term}
             className="px-3 py-1.5 text-sm font-medium border rounded-md text-brandNavy dark:text-white/85 border-borderLight dark:border-borderDark bg-surfaceLight dark:bg-surfaceDark"
@@ -27,7 +31,7 @@ const ModuleAlsoKnownAs = ({ mod }) => {
             {term}
           </li>
         ))}
-      </ul>
+      </ul>}
     </DocSection>
   );
 };

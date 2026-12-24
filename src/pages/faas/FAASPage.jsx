@@ -1,40 +1,33 @@
 import React from "react";
-import { Helmet } from "react-helmet-async";
 import HeroSection from "./HeroSection";
 import ServiceGroupsSection from "./ServiceGroupsSection";
+import FaasHelmet from "./components/FaasHelmet";
+import ImpactSection from "./components/ImpactSection";
+import ChooseSection from "./components/ChooseSection";
 import EngagementSection from "./components/EngagementSection";
+import WhySection from "./components/WhySection";
+import FaqSection from "./components/FaqSection";
 import CTASection from "./CTASection";
+import { FAAS_BASE_PATH } from "./faasData";
+import { FAAS_OVERVIEW as content } from "./faasContent";
 
-const FAASPage = () => {
-  return (
-    <div className="min-h-screen bg-bgLight dark:bg-bgDark">
-      <Helmet>
-        <title>
-          Financial Accounting & Advisory (FAAS) | RiskMan Consulting
-        </title>
-        <meta
-          name="description"
-          content="RiskMan Consulting's Financial Accounting and Advisory Services (FAAS): managed finance operations, virtual CFO and controller services, financial advisory, transaction and audit readiness, costing and plant finance, and compliance and assurance."
-        />
-        <link rel="canonical" href="https://www.riskman.in/services/faas" />
-        <meta
-          property="og:title"
-          content="Financial Accounting & Advisory (FAAS) | RiskMan Consulting"
-        />
-        <meta
-          property="og:description"
-          content="Six connected service groups under one team — from running the day-to-day finance function to standing up a CFO office and getting you audit- and deal-ready."
-        />
-        <meta property="og:url" content="https://www.riskman.in/services/faas" />
-        <meta property="og:type" content="website" />
-      </Helmet>
+const FAASPage = () => (
+  <div className="min-h-screen bg-bgLight dark:bg-bgDark">
+    <FaasHelmet content={content} path={FAAS_BASE_PATH} />
 
-      <HeroSection />
-      <ServiceGroupsSection />
-      <EngagementSection tone="surface" />
-      <CTASection className="bg-bgLight dark:bg-bgDark" />
-    </div>
-  );
-};
+    <HeroSection />
+    <ServiceGroupsSection />
+    <ImpactSection impact={content.impact} />
+    <ChooseSection choose={content.choose} expect={content.expect} />
+    <EngagementSection process={content.process} />
+    <WhySection why={content.why} />
+    <FaqSection faqs={content.faqs} />
+    <CTASection
+      heading={content.final.heading}
+      body={content.final.text}
+      button={content.final.button}
+    />
+  </div>
+);
 
 export default FAASPage;
