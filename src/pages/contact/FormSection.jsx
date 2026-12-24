@@ -7,7 +7,7 @@ const ZOHO_URL =  import.meta.env.VITE_ZOHO_API_URL
 // Zoho names its fields itself: `SingleLine2` is "Service Type" and
 // `MultiLine1` is "GRC Modules". Both are plain text fields there,
 // so the chosen modules are sent as one text, one module per line.
-const SERVICES_ONLY = "Enterprise and IT Risk Management Services";
+const SERVICES_ONLY = "Risk Advisory & IT Services";
 const GRC_ONLY = "GRC Tool Modules";
 const SERVICE_TYPES = [SERVICES_ONLY, GRC_ONLY, "Both"];
 
@@ -264,7 +264,7 @@ export default function ContactForm() {
 
           {/* Row 4: Service type, services and GRC modules */}
           <div>
-            <label htmlFor="SingleLine2" className={labelCls}>Service Type (Optional)</label>
+            <label htmlFor="SingleLine2" className={labelCls}>Service Type</label>
             <select
               id="SingleLine2"
               name="SingleLine2"
@@ -291,7 +291,7 @@ export default function ContactForm() {
 
           {form.SingleLine2 !== SERVICES_ONLY && (
             <CheckboxGroup
-              label="GRC Modules Interested In (Optional)"
+              label="GRC Modules Interested In"
               labelCls={labelCls}
               options={GRC_MODULES}
               selected={form.MultiLine1}
