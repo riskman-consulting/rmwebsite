@@ -6,6 +6,7 @@ import { ThemeProvider } from './components/context/ThemeContext.jsx'
 import { preloadAllPages } from './utils/lazyPage.jsx'
 import { useBlogStore } from './store/blog'
 import { useCareerStore } from './store/career'
+import { useContactStore } from './store/contact'
 
 /** Pages are code-split; load them all once before rendering any route. */
 export const preload = preloadAllPages
@@ -21,12 +22,14 @@ export async function prefetch() {
   await Promise.allSettled([
     useBlogStore.getState().fetchPosts(),
     useCareerStore.getState().fetchCareerPage(),
+    useContactStore.getState().fetchContacts(),
   ])
   // On the server, zustand's hook renders the store's *initial* state (its
   // getServerSnapshot), not the current one, so the fetched lists are copied
   // into it. This process only renders HTML; the browser is unaffected.
   Object.assign(useBlogStore.getInitialState(), { posts: useBlogStore.getState().posts })
   Object.assign(useCareerStore.getInitialState(), { jobOpenings: useCareerStore.getState().jobOpenings })
+  Object.assign(useContactStore.getInitialState(), { contacts: useContactStore.getState().contacts })
   return {
     posts: useBlogStore.getState().posts?.length || 0,
     jobs: useCareerStore.getState().jobOpenings?.length || 0,
@@ -34,6 +37,7 @@ export async function prefetch() {
     data: {
       "/blogs": { posts: useBlogStore.getState().posts || [] },
       "/careers": { jobOpenings: useCareerStore.getState().jobOpenings || [] },
+      "/contact": { contacts: useContactStore.getState().contacts },
     },
   }
 }

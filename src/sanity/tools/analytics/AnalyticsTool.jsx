@@ -923,6 +923,7 @@ const TYPE_LABELS = {
   event: 'Event',
   upcomingEvent: 'Upcoming event',
   leader: 'Team member',
+  contactPerson: 'Contact page person',
   homePage: 'Home page',
   aboutPage: 'About page',
   careerPage: 'Careers page',

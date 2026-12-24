@@ -5,7 +5,12 @@
  * bakes the same tags into each route's static HTML at build time — so what a
  * crawler reads without JavaScript matches what the browser renders. Keep this
  * file free of asset and component imports: it is also bundled for Node.
+ *
+ * Titles and descriptions in productsContent.js are written for the search
+ * result and used as they are; ERM's come from productsData.js.
  */
+
+import { GRC_CONTENT } from "./productsContent";
 
 export const SITE_URL = "https://www.riskman.in";
 
@@ -30,7 +35,7 @@ const withBrand = (title, brand) =>
   `${title} | ${brand}`.length <= 60 ? `${title} | ${brand}` : title;
 
 /** FAQPage markup for questions that are visible on the page. */
-const faqPage = (faqs = []) =>
+export const faqPage = (faqs = []) =>
   faqs.length
     ? [
         {
@@ -58,10 +63,11 @@ const breadcrumb = (items) => ({
 
 export const productSeo = (product) => {
   const canonical = `${SITE_URL}${product.path}`;
-  const description = trimTo(product.seoDescription || product.summary);
+  const content = GRC_CONTENT.overview;
+  const description = content.seoDescription;
 
   return {
-    title: withBrand(product.seoTitle || product.name, "RiskMan Consulting"),
+    title: content.seoTitle,
     description,
     canonical,
     jsonLd: [
@@ -81,17 +87,18 @@ export const productSeo = (product) => {
         { name: "Products", url: `${SITE_URL}/products` },
         { name: product.name, url: canonical },
       ]),
-      ...faqPage(product.faqs),
+      ...faqPage(content.faqs),
     ],
   };
 };
 
 export const moduleSeo = (product, mod) => {
   const canonical = `${SITE_URL}${product.path}/${mod.slug}`;
-  const description = trimTo(mod.seoDescription || `${mod.summary} ${mod.description}`);
+  const content = GRC_CONTENT[mod.slug];
+  const description = content?.seoDescription || trimTo(mod.seoDescription);
 
   return {
-    title: withBrand(mod.seoTitle || mod.name, product.name),
+    title: content?.seoTitle || withBrand(mod.seoTitle || mod.name, product.name),
     description,
     canonical,
     jsonLd: [
@@ -114,7 +121,7 @@ export const moduleSeo = (product, mod) => {
       ]),
       // The questions are already on the page, so marking them up costs
       // nothing and keeps the page eligible for the FAQ treatment.
-      ...faqPage(mod.faqs),
+      ...faqPage((content || mod).faqs),
     ],
   };
 };

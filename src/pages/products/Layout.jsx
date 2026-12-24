@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Outlet, NavLink, useNavigate, useLocation } from "react-router-dom";
 import { Menu, X } from "lucide-react";
-import { PRODUCTS, PRODUCTS_BASE_PATH } from "./productsData";
+import { PRODUCTS } from "./productsData";
 
 /**
  * Product section shell.
@@ -44,7 +44,7 @@ function Layout() {
           </div>
 
           {/* Desktop module tabs */}
-          <div className="items-center justify-end flex-1 hidden min-w-0 gap-1 lg:flex min-[1100px]:gap-2 flex-wrap">
+          <div className="items-center justify-end flex-1 hidden min-w-0 gap-1 lg:flex min-[1200px]:gap-1 flex-wrap">
             {product.modules.map((mod) => (
               <NavItem
                 key={mod.slug}
@@ -90,7 +90,7 @@ function Layout() {
 }
 
 /**
- * Desktop tab. Six module names do not fit on one row below ~1100px, so the
+ * Desktop tab. The full names do not fit on one row below 1200px, so the
  * tab carries the short form (ERM, RBIA, ATR) below that and the full name
  * above — rather than wrapping the bar onto a second line.
  *
@@ -105,8 +105,8 @@ const NavItem = ({ to, label, compact }) => (
     to={to}
     end
     className={({ isActive }) => `
-      flex flex-shrink-0 whitespace-nowrap items-center px-1.5 min-[1100px]:px-2.5 py-1.5 rounded-md
-      text-[13px] min-[1100px]:text-sm font-medium
+      flex flex-shrink-0 whitespace-nowrap items-center px-1.5 min-[1200px]:px-2 py-1.5 rounded-md
+      text-[13px] font-medium
       transition-colors duration-150
       ${isActive
         ? "bg-brandPrimary/10 text-brandPrimary font-semibold dark:bg-brandGold/15 dark:text-brandGold"
@@ -114,8 +114,8 @@ const NavItem = ({ to, label, compact }) => (
       }
     `}
   >
-    <span className="min-[1100px]:hidden">{compact || label}</span>
-    <span className="hidden min-[1100px]:inline">{label}</span>
+    <span className="min-[1200px]:hidden">{compact || label}</span>
+    <span className="hidden min-[1200px]:inline">{label}</span>
   </NavLink>
 );
 

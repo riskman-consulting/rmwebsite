@@ -18,18 +18,21 @@
  */
 
 const GRC = "/products/riskman-grc";
+const FAAS = "/services/faas";
 
 export const KEYWORD_MAP = {
   /* ------------------------------------------------------------------ */
   /* RiskMan GRC — software                                              */
   /* ------------------------------------------------------------------ */
   [GRC]: {
-    primary: ["GRC software", "governance, risk and compliance software", "RiskMan GRC"],
+    primary: ["GRC Software"],
     alternatives: [
-      "GRC platform",
+      "Governance Risk and Compliance Software",
+      "Enterprise GRC Software",
+      "GRC Management Software",
+      "GRC Platform",
+      "GRC Automation Software",
       "Governance, risk and compliance software",
-      "GRC management software",
-      "Enterprise GRC software",
       "Integrated GRC software",
       "Risk and compliance management software",
       "Audit, risk and compliance software",
@@ -52,14 +55,16 @@ export const KEYWORD_MAP = {
     ],
   },
   [`${GRC}/risk-based-internal-audit`]: {
-    primary: ["risk-based internal audit software", "RBIA software"],
+    primary: ["Risk-Based Internal Audit Software"],
     alternatives: [
-      "Internal audit software",
-      "Internal audit management software",
+      "Internal Audit Management Software",
+      "Internal Audit Automation Software",
+      "Risk-Based Audit Management Software",
+      "Audit Planning Software",
+      "Internal Audit Software",
       "Audit management software",
       "Audit management system",
       "Internal audit system",
-      "Audit planning software",
       "Audit universe management software",
       "Audit execution software",
       "Audit workflow software",
@@ -68,8 +73,13 @@ export const KEYWORD_MAP = {
     ],
   },
   [`${GRC}/control-testing`]: {
-    primary: ["control testing software", "internal control testing software"],
+    primary: ["Control Testing Software"],
     alternatives: [
+      "Internal Controls Testing Software",
+      "Automated Control Testing Software",
+      "Audit Control Testing Software",
+      "Internal Control Management Software",
+      "Controls Assessment Software",
       "Controls testing software",
       "Internal controls management software",
       "Control assessment software",
@@ -82,25 +92,30 @@ export const KEYWORD_MAP = {
     ],
   },
   [`${GRC}/action-taken-report`]: {
-    primary: ["action taken report", "audit remediation software", "audit findings"],
+    primary: ["Audit Remediation Software"],
     alternatives: [
-      "Audit issue management software",
+      "Audit Issue Management Software",
+      "Audit Findings Management Software",
+      "Audit Action Tracking Software",
+      "Audit Recommendation Tracking Software",
+      "Audit Follow-Up Software",
       "Audit finding tracking system",
       "Audit observation management software",
-      "Audit follow-up software",
       "Remediation management software",
       "Corrective action tracking software",
       "Action plan management software",
-      "Audit recommendation tracking software",
       "Audit closure management software",
       "Finding closure tracking software",
     ],
   },
   [`${GRC}/policy`]: {
-    primary: ["policy management software", "SOP management software", "policy and SOP management software"],
+    primary: ["Policy Management Software"],
     alternatives: [
-      "Policy management system",
-      "Policy lifecycle management software",
+      "Policy and Procedure Management Software",
+      "SOP Management Software",
+      "Policy Lifecycle Management Software",
+      "Policy Compliance Management Software",
+      "Policy Management System",
       "Standard operating procedure (SOP) management software",
       "Procedure management software",
       "Policy approval workflow software",
@@ -111,12 +126,15 @@ export const KEYWORD_MAP = {
     ],
   },
   [`${GRC}/global-sox`]: {
-    primary: ["SOX compliance software", "global SOX"],
+    primary: ["SOX Compliance Software"],
     alternatives: [
+      "SOX Compliance Management Software",
+      "SOX Audit Software",
+      "SOX Controls Management Software",
+      "SOX Testing Software",
+      "SOX Compliance Platform",
       "SOX compliance management system",
       "SOX management software",
-      "SOX audit software",
-      "SOX testing software",
       "SOX control testing software",
       "SOX 404 compliance software",
       "Sarbanes-Oxley compliance software",
@@ -125,14 +143,104 @@ export const KEYWORD_MAP = {
     ],
   },
   [`${GRC}/gias`]: {
-    primary: ["GIAS conformance software", "Global Internal Audit Standards"],
+    primary: ["Global Internal Audit Standards Compliance Software"],
     alternatives: [
+      "GIAS Compliance Software",
+      "GIAS Conformance Software",
+      "Internal Audit Standards Compliance Software",
+      "Global Internal Audit Standards Software",
+      "Internal Audit Standards Management Software",
       "QAIP software",
       "Internal audit quality assessment software",
       "IIA Standards conformance software",
       "Internal audit self-assessment software",
       "Pre-EQA readiness software",
       "Quality Assurance and Improvement Programme",
+    ],
+  },
+  [`${GRC}/ai-powered-audit-software`]: {
+    primary: ["AI-Powered Audit Software"],
+    alternatives: [
+      "AI-Powered Internal Audit Software",
+      "AI Audit Automation Software",
+      "Document forgery detection software",
+      "Invoice fraud detection",
+      "PF ECR reconciliation",
+      "ESIC reconciliation",
+    ],
+  },
+
+  /* ------------------------------------------------------------------ */
+  /* FAAS                                                               */
+  /* ------------------------------------------------------------------ */
+  [FAAS]: {
+    primary: ["Financial Accounting and Advisory Services"],
+    alternatives: [
+      "Financial Accounting and Advisory Firm",
+      "Financial Advisory and Accounting Services",
+      "Corporate Finance and Accounting Services",
+      "Financial Management Advisory Services",
+      "Financial Consulting Services for Businesses",
+    ],
+  },
+  [`${FAAS}/managed-services`]: {
+    primary: ["Outsourced Accounting Services"],
+    alternatives: [
+      "Finance and Accounting Outsourcing Services",
+      "Managed Accounting Services",
+      "Outsourced Finance Services",
+      "Finance Function Outsourcing",
+      "Corporate Accounting Services",
+    ],
+  },
+  [`${FAAS}/strategic-leadership`]: {
+    primary: ["Virtual CFO Services"],
+    alternatives: [
+      "Outsourced CFO Services",
+      "Fractional CFO Services",
+      "CFO Consulting Services",
+      "CFO Advisory Services",
+      "Strategic Financial Management Services",
+    ],
+  },
+  [`${FAAS}/financial-advisory`]: {
+    primary: ["Corporate Financial Advisory Services"],
+    alternatives: [
+      "Corporate Finance Advisory",
+      "Debt Structuring Advisory Services",
+      "Debt Restructuring Advisory Services",
+      "Business Valuation Services",
+      "Credit Rating Advisory Services",
+    ],
+  },
+  [`${FAAS}/transaction-audit-readiness`]: {
+    primary: ["Financial Due Diligence Services"],
+    alternatives: [
+      "Transaction Advisory Services",
+      "Financial Due Diligence Consultants",
+      "M&A Financial Advisory Services",
+      "Pre Acquisition Due Diligence Services",
+      "Financial Audit Readiness Services",
+    ],
+  },
+  [`${FAAS}/costing-plant-finance`]: {
+    primary: ["Cost Accounting Services"],
+    alternatives: [
+      "Cost Accounting Consultants",
+      "Manufacturing Cost Optimisation Consulting",
+      "Plant Finance Consulting Services",
+      "Product Costing Services",
+      "Cost Management Consulting Services",
+    ],
+  },
+  [`${FAAS}/compliance-assurance`]: {
+    primary: ["Financial Compliance Services"],
+    alternatives: [
+      "Accounting Compliance Services",
+      "Financial Reporting Advisory Services",
+      "Technical Accounting Advisory Services",
+      "Internal Financial Controls Consulting",
+      "Financial Controls Consulting Services",
     ],
   },
 

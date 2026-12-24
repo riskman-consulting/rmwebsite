@@ -3,7 +3,9 @@ import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { FAAS_GROUPS } from "./faasData";
+import { FAAS_OVERVIEW } from "./faasContent";
 import SectionHeading from "../../components/ui/SectionHeading";
+import { TONES } from "../../utils/sectionTones";
 
 /**
  * The six groups, each card carrying its own scope list.
@@ -13,12 +15,12 @@ import SectionHeading from "../../components/ui/SectionHeading";
  * the shorter ones looking unfinished next to them.
  */
 const ServiceGroupsSection = () => (
-  <section id="groups" className="py-16 scroll-mt-48 bg-bgLight dark:bg-bgDark">
+  <section id="groups" className={`py-16 scroll-mt-48 ${TONES.blue}`}>
     <div className="container">
       <SectionHeading
         eyebrow="The practice"
-        title="What sits under FAAS"
-        lead="Engage a single group or the full stack — the teams share one set of books, one reporting cadence, and one point of contact."
+        title={FAAS_OVERVIEW.core.title}
+        lead={FAAS_OVERVIEW.core.lead}
       />
 
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-2 md:gap-6">
@@ -45,7 +47,7 @@ const ServiceGroupsSection = () => (
                     {group.title}
                   </h3>
                   <p className="text-sm leading-relaxed text-brandNavy/70 dark:text-white/60">
-                    {group.summary}
+                    {FAAS_OVERVIEW.core.items[group.slug]}
                   </p>
                 </div>
               </div>

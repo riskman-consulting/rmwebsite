@@ -2,40 +2,37 @@ import React from "react";
 import { motion } from "framer-motion";
 import { Check } from "lucide-react";
 import SectionHeading from "../../../components/ui/SectionHeading";
+import { TONES } from "../../../utils/sectionTones";
 
-/**
- * Everything the group covers, one card per line of service. Three columns
- * from lg so a seven-item group does not run down the page as a single strip.
- */
-const CapabilityGrid = ({ group }) => (
+/** The group's core services, one card each. */
+const CapabilityGrid = ({ core }) => (
   <section
     id="coverage"
-    className="py-20 scroll-mt-48 bg-bgLight dark:bg-bgDark"
+    className={`py-16 scroll-mt-48 ${TONES.blue}`}
   >
     <div className="container">
-      <SectionHeading
-        eyebrow="Scope"
-        title="What this covers"
-        lead={group.summary}
-      />
+      <SectionHeading eyebrow="Scope" title={core.title} lead={core.lead} />
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 md:gap-5">
-        {group.items.map((item, index) => (
-          <motion.div
-            key={item}
+        {core.items.map((item, index) => (
+          <motion.article
+            key={item.title}
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-60px" }}
             transition={{ duration: 0.4, delay: (index % 3) * 0.07 }}
-            className="flex items-start h-full gap-3 p-5 transition-all duration-300 border bg-surfaceLight dark:bg-surfaceDark border-borderLight dark:border-borderDark rounded-2xl hover:border-brandAccent hover:shadow-lg"
+            className="h-full p-6 transition-all duration-300 border bg-surfaceLight dark:bg-surfaceDark border-borderLight dark:border-borderDark rounded-2xl hover:border-brandAccent hover:shadow-lg"
           >
-            <span className="flex items-center justify-center flex-shrink-0 w-6 h-6 mt-0.5 rounded-full bg-brandAccent/15">
-              <Check className="w-3.5 h-3.5 text-brandAccent" strokeWidth={3} />
+            <span className="flex items-center justify-center w-8 h-8 mb-4 rounded-full bg-brandAccent/15">
+              <Check className="w-4 h-4 text-brandAccent" strokeWidth={3} />
             </span>
-            <span className="text-[15px] font-semibold leading-snug text-brandDark dark:text-white/85">
-              {item}
-            </span>
-          </motion.div>
+            <h3 className="mb-2 text-base font-bold leading-snug font-heading lg:text-lg text-brandDark dark:text-white">
+              {item.title}
+            </h3>
+            <p className="text-sm leading-relaxed text-brandNavy/70 dark:text-white/60">
+              {item.text}
+            </p>
+          </motion.article>
         ))}
       </div>
     </div>

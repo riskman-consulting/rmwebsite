@@ -15,6 +15,7 @@ const GRC_MODULES = [
     { title: 'Policy and SOP', value: 'policy' },
     { title: 'Global SOX', value: 'global-sox' },
     { title: 'GIAS by IIA Global', value: 'gias' },
+    { title: 'AI Capability', value: 'ai-powered-audit-software' },
 ]
 
 export const moduleVideo = defineType({
@@ -25,7 +26,16 @@ export const moduleVideo = defineType({
         defineField({
             name: 'title',
             title: 'Title',
+            description: 'Shown as the heading beside the video on the module page.',
             type: 'string',
+            validation: (Rule) => Rule.required(),
+        }),
+        defineField({
+            name: 'description',
+            title: 'Description',
+            description: 'What the video shows, in two or three sentences. Shown below the title.',
+            type: 'text',
+            rows: 4,
             validation: (Rule) => Rule.required(),
         }),
         defineField({
@@ -51,12 +61,6 @@ export const moduleVideo = defineType({
             description: 'Optional thumbnail shown before the video plays.',
             type: 'image',
             options: { hotspot: true },
-        }),
-        defineField({
-            name: 'caption',
-            title: 'Caption',
-            type: 'text',
-            rows: 3,
         }),
         defineField({
             name: 'order',

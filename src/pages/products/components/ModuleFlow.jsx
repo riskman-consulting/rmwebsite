@@ -6,7 +6,8 @@ import { toTitleCase } from "../../../utils/titleCase";
  * The full cycle for modules that carry a `flow`: phases, and inside each the
  * numbered steps with who does them and what they leave behind. Used in place
  * of ModuleLifecycle when the short step list is not enough to explain the
- * module. Numbering runs on across phases, so step 9 is step 9 wherever it sits.
+ * module. Numbering runs on across phases, so step 9 is step 9 wherever it sits,
+ * unless the module sets `separateFlows`: then each phase is its own process.
  */
 const ModuleFlow = ({ mod }) => {
   let counter = 0;
@@ -43,7 +44,7 @@ const ModuleFlow = ({ mod }) => {
                       />
                     )}
                     <span className="relative flex items-center justify-center flex-shrink-0 text-xs font-bold border rounded-full w-7 h-7 tabular-nums border-brandPrimary/40 dark:border-brandGold/40 text-brandPrimary dark:text-brandGold bg-bgLight dark:bg-bgDark">
-                      {counter}
+                      {mod.separateFlows ? index + 1 : counter}
                     </span>
                     <div className="flex-1 pt-0.5">
                       <h4 className="text-base font-heading mb-1 font-semibold leading-snug text-brandDark dark:text-white">

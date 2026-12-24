@@ -21,6 +21,7 @@ const singletonActions = new Set(["publish", "discardChanges", "restore"]);
 // Types rendered by their own list item below, so they are not repeated in the fallback list
 const customListedTypes = [
   "leader",
+  "contactPerson",
   "event",
   "upcomingEvent",
   "photo",
@@ -64,6 +65,15 @@ export default defineConfig({
               .icon(() => "👥")
               .schemaType("leader")
               .child(S.documentTypeList("leader").title("All Team Members")),
+            S.listItem()
+              .title("Contact Page People")
+              .icon(() => "📍")
+              .schemaType("contactPerson")
+              .child(
+                S.documentTypeList("contactPerson")
+                  .title("Contact Page People")
+                  .defaultOrdering([{ field: "order", direction: "asc" }])
+              ),
 
             S.divider(),
 

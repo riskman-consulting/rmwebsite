@@ -20,6 +20,7 @@ const PrivacyPolicy = lazyPage(() => import('./pages/resources/Privacy'))
 const Terms = lazyPage(() => import('./pages/resources/Terms'))
 const BlogSingle = lazyPage(() => import('./pages/blogs/BlogSingle'))
 const NewsletterList = lazyPage(() => import('./pages/newsletter/NewsletterList'))
+const NewsletterDetail = lazyPage(() => import('./pages/newsletter/NewsletterDetail'))
 import './index.css'
 const ConcurrentAuditPage = lazyPage(() => import('./pages/concurrent-audit'))
 const PoliciesPage = lazyPage(() => import('./pages/policies'))
@@ -111,6 +112,7 @@ const GrcActionTakenReport = lazyPage(() => import('./pages/products/riskman-grc
 const GrcEnterpriseRiskManagement = lazyPage(() => import('./pages/products/riskman-grc/enterprise-risk-management'))
 const GrcGlobalSox = lazyPage(() => import('./pages/products/riskman-grc/global-sox'))
 const GrcGias = lazyPage(() => import('./pages/products/riskman-grc/gias'))
+const GrcAiPoweredAuditSoftware = lazyPage(() => import('./pages/products/riskman-grc/ai-powered-audit-software'))
 const FAASLayout = lazyPage(() => import('./pages/faas/Layout'))
 const FAASPage = lazyPage(() => import('./pages/faas/FAASPage'))
 const FAASManagedServices = lazyPage(() => import('./pages/faas/managed-services'))
@@ -220,6 +222,7 @@ const ROUTES = (
             <Route path="riskman-grc/enterprise-risk-management" element={<GrcEnterpriseRiskManagement />} />
             <Route path="riskman-grc/global-sox" element={<GrcGlobalSox />} />
             <Route path="riskman-grc/gias" element={<GrcGias />} />
+            <Route path="riskman-grc/ai-powered-audit-software" element={<GrcAiPoweredAuditSoftware />} />
           </Route>
 
           {/* Financial Accounting and Advisory Services (FAAS) Nested Routes */}
@@ -299,6 +302,7 @@ const ROUTES = (
           <Route path="/blogs" element={<BlogList />} />
           <Route path="/blog/:slug" element={<BlogSingle />} />
           <Route path="/newsletter" element={<NewsletterList />} />
+          <Route path="/newsletter/:id" element={<NewsletterDetail />} />
           <Route path="/privacy-policy" element={<PrivacyPolicy />} />
           <Route path="/terms" element={<Terms />} />
           <Route path="/solutions" element={<TechSolutions />} />

@@ -7,7 +7,9 @@
     "dev": "vite",
     "build": "vite build && vite build --ssr src/entry-server.jsx --outDir dist-ssr",
     "postbuild": "node scripts/generate-meta.mjs",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "sanity": "node --env-file=.env node_modules/sanity/bin/sanity",
+    "seed:contact": "npm run sanity -- exec scripts/seed-contact-people.mjs --with-user-token"
   },
   "dependencies": {
     "@ffmpeg/ffmpeg": "^0.12.15",

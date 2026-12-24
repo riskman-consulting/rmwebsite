@@ -24,7 +24,7 @@ export const useModuleVideoStore = create((set) => ({
           | order(order asc, _createdAt asc){
           _id,
           title,
-          caption,
+          description,
           "videoUrl": video.asset->url,
           "mimeType": video.asset->mimeType,
           "poster": poster.asset->url

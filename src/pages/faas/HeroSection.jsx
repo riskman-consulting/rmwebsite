@@ -3,6 +3,8 @@ import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { ArrowRight, Phone } from "lucide-react";
 import { FAAS_GROUPS, FAAS_TAGLINE } from "./faasData";
+import { FAAS_OVERVIEW } from "./faasContent";
+import { HERO_TONE } from "../../utils/sectionTones";
 
 /**
  * FAAS overview hero.
@@ -14,7 +16,7 @@ import { FAAS_GROUPS, FAAS_TAGLINE } from "./faasData";
  */
 const HeroSection = () => {
   return (
-    <section className="relative overflow-hidden border-b bg-surfaceLight dark:bg-surfaceDark border-borderLight dark:border-borderDark">
+    <section className={`relative overflow-hidden ${HERO_TONE}`}>
       <div
         aria-hidden="true"
         className="absolute inset-0 pointer-events-none bg-[radial-gradient(55%_75%_at_90%_0%,rgba(0,64,128,0.07),transparent_60%)] dark:bg-[radial-gradient(55%_75%_at_90%_0%,rgba(255,184,0,0.08),transparent_60%)]"
@@ -42,10 +44,7 @@ const HeroSection = () => {
               transition={{ duration: 0.6, delay: 0.1 }}
               className="text-[1.75rem] md:text-4xl lg:text-5xl font-bold leading-[1.1] font-heading text-brandDark dark:text-white"
             >
-              Financial Accounting and{" "}
-              <span className="text-brandPrimary dark:text-brandGold">
-                Advisory Services
-              </span>
+              {FAAS_OVERVIEW.headline}
             </motion.h1>
 
             <motion.p
@@ -54,9 +53,7 @@ const HeroSection = () => {
               transition={{ duration: 0.6, delay: 0.18 }}
               className="max-w-2xl mt-5 text-base leading-relaxed text-brandNavy/70 dark:text-white/60"
             >
-              From running the day-to-day finance function to standing up a CFO
-              office, closing the books, and getting you audit- and deal-ready —
-              six connected service groups under one team.
+              {FAAS_OVERVIEW.intro}
             </motion.p>
 
             <motion.div
@@ -70,7 +67,7 @@ const HeroSection = () => {
                 className="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-black tracking-wide uppercase transition-all duration-200 rounded-full bg-brandPrimary dark:bg-brandGold text-white dark:text-brandDark hover:opacity-90"
               >
                 <Phone className="w-4 h-4" />
-                Talk to our FAAS team
+                {FAAS_OVERVIEW.button}
               </Link>
               <a
                 href="#groups"

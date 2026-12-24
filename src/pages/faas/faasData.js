@@ -27,7 +27,7 @@ export const FAAS_BASE_PATH = "/services/faas";
  * Six service groups, each with its own page under /services/faas/<slug>.
  * This array is the single source for the FAAS sub-nav, the overview page
  * grid, and every group page — so a new group only has to be added here
- * (plus a thin route file + a <Route> in App.jsx).
+ * (plus its copy in faasContent.js, a thin route file + a <Route> in App.jsx).
  *
  * `id` is kept as the anchor used on the overview page. `navShort` is the
  * label the sub-nav falls back to below 1280px, where six full titles cannot
@@ -47,8 +47,6 @@ export const FAAS_GROUPS = [
     icon: Wallet,
     summary:
       "End-to-end ownership of the day-to-day finance function, run by a dedicated team.",
-    intro:
-      "We take over the transactional finance stack — payables, receivables, the close, and the reporting that comes off it — and run it to an agreed calendar. You keep the decisions; we keep the books moving.",
     items: [
       "Accounts Receivable (AR)",
       "Accounts Payable (AP)",
@@ -71,8 +69,6 @@ export const FAAS_GROUPS = [
     icon: Briefcase,
     summary:
       "Senior finance leadership on demand, without carrying a full-time hire.",
-    intro:
-      "Senior finance capability sized to what you actually need — a CFO for two days a month, a controller through a transition, or a team to stand the finance function up from scratch.",
     items: [
       "Virtual / Fractional / Interim CFO",
       "Controller Services",
@@ -94,8 +90,6 @@ export const FAAS_GROUPS = [
     icon: TrendingUp,
     summary:
       "Valuation, funding and feasibility support for capital and growth decisions.",
-    intro:
-      "Support for the decisions that move capital — what the business is worth, how the debt should be structured, whether a project stands up, and how a rating agency will read it.",
     items: [
       "Corporate Valuation",
       "Debt Structuring",
@@ -115,8 +109,6 @@ export const FAAS_GROUPS = [
     icon: FileSearch,
     summary:
       "Getting the books, controls and disclosures ready before a deal or an audit begins.",
-    intro:
-      "The work that happens before the auditor or the acquirer arrives: finding what they will question, fixing it, and assembling the support so the process runs on schedule.",
     items: [
       "Financial Due Diligence",
       "Pre-Audit Health Checks",
@@ -138,8 +130,6 @@ export const FAAS_GROUPS = [
     icon: Factory,
     summary:
       "Plant-floor costing and margin visibility for manufacturing operations.",
-    intro:
-      "Costing built for how the plant actually runs — a framework that holds up order to order, standards you can vary against, and margin visibility down to the shop floor.",
     items: [
       "Costing Framework Development",
       "MTO Costing",
@@ -163,8 +153,6 @@ export const FAAS_GROUPS = [
     icon: ShieldCheck,
     summary:
       "Technical accounting positions and regulatory reporting you can stand behind.",
-    intro:
-      "Where the accounting question is genuinely hard, we document the position, tie it to the standard, and make sure the reporting around it holds up to review.",
     items: [
       "Technical Accounting Advisory",
       "Regulatory Compliance Support",
